@@ -1,0 +1,20 @@
+def Question84.Recovery.{u} : Prop :=
+∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V),
+  (Set.range (polyNat G)).ncard = N G ↔
+    ∀ (B : Block G) (c d : Perm V),
+      genuine G B c → genuine G B d → (relations G).mkQ (productRow B c d) ∈ words G (N G - 1)
+def Question84.Count.{u} : Prop :=
+∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V),
+  (Set.range (polyNat G)).ncard = Module.finrank ℚ ↥(words G (N G - 1))
+def Question84.Stable.{u} : Prop :=
+∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V),
+  (Set.range (polyNat G)).ncard = N G ↔ ∃ k, stable G k ∧ recoverAt G k
+def Question84.Balance.{u} : Prop :=
+∀ {V : Type u} [inst : Fintype V] (G : SimpleGraph V),
+  (Set.range (polyNat G)).ncard = N G ↔
+    ∀ (D E : Orient G),
+      (∀ b ∈ box (Fintype.card V), lead D b - lead E b = correction E b - correction D b) → sameLong D E
+'Question84.Recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question84.Count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question84.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Question84.Balance' depends on axioms: [propext, Classical.choice, Quot.sound]

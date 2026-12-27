@@ -1,0 +1,1722 @@
+P18.classification.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔
+    ∀ (B : P18.Block G) (c d : Equiv.Perm V),
+      P18.genuine G B c → P18.genuine G B d → (P18.relations G).mkQ (P18.productRow B c d) ∈ P18.words G (P18.N G - 1)
+P18.number.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = Module.finrank ℚ ↥(P18.words G (P18.N G - 1))
+P18.classification_stable.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔ ∃ k, P18.stable G k ∧ P18.recoverAt G k
+P18.classification_layers.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔
+    ∀ (D E : P18.Orient G),
+      (∀ b ∈ P18.box (Fintype.card V), P18.lead D b - P18.lead E b = P18.correction E b - P18.correction D b) →
+        P18.sameLong D E
+P18.Block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Type u_1
+P18.graphB.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) : SimpleGraph V
+P18.block_self.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {e : Sym2 V}
+  (he : e ∈ P18.edgesOf G) : e ∈ P18.block G e
+P18.toBlock.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {e : Sym2 V} (he : e ∈ P18.edgesOf G) :
+  P18.Block G
+P18.block_edges.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  ↑B ⊆ P18.edgesOf G
+P18.block_nonempty.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (↑B).Nonempty
+P18.block_ident.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) {e : Sym2 V}
+  (he : e ∈ ↑B) : P18.block G e = ↑B
+P18.unique_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A B : P18.Block G) {e : Sym2 V}
+  (ha : e ∈ ↑A) (hb : e ∈ ↑B) : A = B
+P18.block_adj.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) {u v : V} :
+  (P18.graphB B).Adj u v ↔ s(u, v) ∈ ↑B
+P18.block_le.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) : P18.graphB B ≤ G
+P18.edges_graphB.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.edgesOf (P18.graphB B) = ↑B
+P18.vertex_iff.{u_1} {V : Type u_1} [DecidableEq V] {A : Finset (Sym2 V)} {u : V} :
+  u ∈ P18.vertices A ↔ ∃ v, s(u, v) ∈ A
+P18.vertices_nonempty.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (P18.vertices ↑B).Nonempty
+P18.block_inside.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.inside (P18.graphB B) (P18.vertices ↑B)
+P18.edge_used.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {c : Equiv.Perm V} {v : V} (h : v ∈ c.support) :
+  s(v, c v) ∈ P18.used c
+P18.in_one_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  {c : Equiv.Perm V} (hc : c.IsCycle) (ha : P18.allowed G c) {e : Sym2 V} (he : e ∈ P18.used c) (hb : e ∈ ↑B) :
+  P18.used c ⊆ ↑B
+P18.in_block_allowed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  {c : Equiv.Perm V} (h : P18.used c ⊆ ↑B) : P18.allowed (P18.graphB B) c
+P18.whole_cycle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {c : Equiv.Perm V} (hc : c.IsCycle)
+  (ha : P18.allowed G c) : ∃ B, P18.allowed (P18.graphB B) c
+P18.both.{u_1} {V : Type u_1} (S : Finset V) (e : Sym2 V) : Prop
+P18.spread_cycle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) {S : Finset V}
+  (hs : ∀ ⦃u v : V⦄, u ∈ S → (P18.graphB B).Adj u v → v ∈ S) {c : Equiv.Perm V} (hc : c.IsCycle) (ha : P18.allowed G c)
+  {e f : Sym2 V} (he : e ∈ P18.used c) (hf : f ∈ P18.used c) (hb : e ∈ ↑B) (h : P18.both S e) : P18.both S f
+P18.spread_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) {S : Finset V}
+  (hs : ∀ ⦃u v : V⦄, u ∈ S → (P18.graphB B).Adj u v → v ∈ S) {e f : Sym2 V} (h : Relation.EqvGen (P18.coCycle G) e f)
+  (hb : P18.block G e = ↑B) : P18.both S e ↔ P18.both S f
+P18.block_connected.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.connectedOn (P18.graphB B) (P18.vertices ↑B)
+P18.connected_block_sum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) {x : V}
+  (hx : x ∈ P18.vertices ↑B) : (P18.connectedSum (P18.graphB B) x (P18.vertices ↑B)).toNat = P18.tutte10 ↑B
+P18.block_profile_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (Set.range P18.profile).ncard = P18.tutte10 ↑B
+P18.used.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (c : Equiv.Perm V) : Finset (Sym2 V)
+P18.coCycle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (e e' : Sym2 V) : Prop
+P18.edgesOf.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) : Finset (Sym2 V)
+P18.block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (e : Sym2 V) : Finset (Sym2 V)
+P18.blocks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Finset (Finset (Sym2 V))
+P18.vertices.{u_1} {V : Type u_1} [DecidableEq V] (B : Finset (Sym2 V)) : Finset V
+P18.spans.{u_1} {V : Type u_1} [DecidableEq V] (B A : Finset (Sym2 V)) : Prop
+P18.tutte10.{u_1} {V : Type u_1} [DecidableEq V] (B : Finset (Sym2 V)) : ℕ
+P18.bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ℕ
+P18.attains.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Prop
+P18.attains_iff_packingRank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.attains G ↔ P18.packingRank G = P18.bound G
+P18.edge_mem.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) {u v : V} : s(u, v) ∈ P18.edgesOf G ↔ G.Adj u v
+P18.mem_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {e e' : Sym2 V} :
+  e' ∈ P18.block G e ↔ e' ∈ P18.edgesOf G ∧ Relation.EqvGen (P18.coCycle G) e e'
+P18.block_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {e e' : Sym2 V}
+  (h : Relation.EqvGen (P18.coCycle G) e e') : P18.block G e = P18.block G e'
+P18.used_subset.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {c : Equiv.Perm V}
+  (ha : P18.allowed G c) : P18.used c ⊆ P18.edgesOf G
+P18.used_same_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {c : Equiv.Perm V}
+  (hc : c.IsCycle) (ha : P18.allowed G c) {e e' : Sym2 V} (h : e ∈ P18.used c) (h' : e' ∈ P18.used c) :
+  P18.block G e = P18.block G e'
+P18.edgeless_polynomial.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (h : ∀ (u v : V), ¬G.Adj u v) (o : LinearOrder V) :
+  P18.eulerian G o = (MvPolynomial.monomial (P18.exponents (Fintype.card V, Fintype.card V, 0))) 1
+P18.empty_polynomial.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [IsEmpty V]
+  (o : LinearOrder V) : P18.eulerian G o = 1
+P18.edgeless_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (h : ∀ (u v : V), ¬G.Adj u v) :
+  P18.N G = 1
+P18.genuine.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : P18.Block G) (c : Equiv.Perm V) :
+  Prop
+P18.profile_zero.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (B : P18.Block G)
+  (D : P18.Orient G) (c : Equiv.Perm V) (hn : ¬P18.genuine G B c) : P18.profile (P18.restriction D B) c = 0
+P18.long_products.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.N G ↔
+    ∀ (B : P18.Block G) (c d : Equiv.Perm V),
+      P18.genuine G B c → P18.genuine G B d → (P18.relations G).mkQ (P18.productRow B c d) ∈ P18.words G (P18.N G - 1)
+P18.box_separator.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (a b : ↑(Set.range (P18.packTable G))) (h : b ≠ a) : ∃ i ∈ P18.box (Fintype.card V), ↑a i ≠ ↑b i
+P18.partial_peak.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (a : ↑(Set.range (P18.packTable G))) (T : Finset ↑(Set.range (P18.packTable G))) (hn : a ∉ T) :
+  ∃ f ∈ P18.values G T.card,
+    (∀ (D : P18.Orient G), P18.packTable G D = ↑a → f D = 1) ∧
+      ∀ b ∈ T, ∀ (D : P18.Orient G), P18.packTable G D = ↑b → f D = 0
+P18.peak_bounded.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (a : ↑(Set.range (P18.packTable G))) :
+  (fun D => if Set.rangeFactorization (P18.packTable G) D = a then 1 else 0) ∈ P18.values G (P18.bound G - 1)
+P18.value_full.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.values G (P18.bound G - 1) = Subalgebra.toSubmodule (P18.generated (P18.packTable G))
+P18.words_full.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.words G (P18.bound G - 1) = P18.visible G
+P18.fullRecovery.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Prop
+P18.full_recovery_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.bound G ↔ P18.fullRecovery G
+P18.bounded_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = Module.finrank ℚ ↥(P18.words G (P18.bound G - 1))
+P18.cycle_vertices.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  {c : Equiv.Perm V} (ha : P18.allowed (P18.graphB B) c) : c.support ⊆ P18.vertices ↑B
+P18.bridge_small.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  (hB : (↑B).card = 1) : (P18.vertices ↑B).card ≤ 2
+P18.orient_nonempty.{u_1} {V : Type u_1} [Fintype V] (H : SimpleGraph V) : Nonempty (P18.Orient H)
+P18.bridge_profile.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  (hB : (↑B).card = 1) (D : P18.Orient (P18.graphB B)) : P18.profile D = 0
+P18.bridge_tutte.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  (hB : (↑B).card = 1) : (MvPolynomial.eval P18.at10) (P18.tuttePoly B) = 1
+P18.bridge_factor.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  (hB : (↑B).card = 1) : P18.blockFactor (P18.vertices ↑B, ↑B) = 1
+P18.sameLong.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) : Prop
+P18.common_sign.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) :
+  P18.similar D E ↔ P18.sameLong D E
+P18.joinAt.{u_1} {V : Type u_1} [DecidableEq V] (S : P18.Demand V) : P18.Raw V →ₗ[ℚ] P18.Raw V
+P18.joinRow.{u_1} {V : Type u_1} [DecidableEq V] (y : P18.Raw V) : P18.Raw V →ₗ[ℚ] P18.Raw V
+P18.joinAt_mono.{u_1} {V : Type u_1} [DecidableEq V] (S T : P18.Demand V) :
+  (P18.joinAt S) (P18.mono T) = P18.mono (S ∪ T)
+P18.joinRow_mono.{u_1} {V : Type u_1} [DecidableEq V] (S : P18.Demand V) (y : P18.Raw V) :
+  (P18.joinRow y) (P18.mono S) = (P18.joinAt S) y
+P18.eval_joinAt.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (S : P18.Demand V) (y : P18.Raw V) :
+  (P18.evaluate G) ((P18.joinAt S) y) = P18.test G S * (P18.evaluate G) y
+P18.eval_joinRow.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (x y : P18.Raw V) :
+  (P18.evaluate G) ((P18.joinRow y) x) = (P18.evaluate G) x * (P18.evaluate G) y
+P18.Build.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] : P18.Raw V → Prop
+P18.built.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] : Submodule ℚ (P18.Raw V)
+P18.visible.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] : Submodule ℚ (P18.Board G)
+P18.localRank.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] : ℕ
+P18.eval_mem_generated.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] {x : P18.Raw V}
+  (hx : P18.Build G x) : (P18.evaluate G) x ∈ P18.generated (P18.packTable G)
+P18.generated_has_preimage.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] {z : P18.Orient G → ℚ}
+  (hz : z ∈ P18.generated (P18.packTable G)) : ∃ x, P18.Build G x ∧ (P18.evaluate G) x = z
+P18.image_visible.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] :
+  Submodule.map (P18.interpret G) (P18.visible G) = Subalgebra.toSubmodule (P18.generated (P18.packTable G))
+P18.local_rank_correct.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] :
+  P18.localRank G = P18.packingRank G
+P18.count_local.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] :
+  (Set.range (P18.original G)).ncard = P18.localRank G
+P18.characterization.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) [Fintype V] :
+  P18.attains G ↔ P18.localRank G = P18.bound G
+P18.parts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (W : Finset V) (A : Finset (Sym2 V)) : Finset (Finset V)
+P18.mem_parts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {W : Finset V} {x : V} (hx : x ∈ W)
+  (A : Finset (Sym2 V)) : P18.comp x A ∈ P18.parts W A
+P18.parts_pos.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {W : Finset V} (hw : W.Nonempty) (A : Finset (Sym2 V)) :
+  0 < (P18.parts W A).card
+P18.connected_reach.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {A : Finset (Sym2 V)} {W : Finset V}
+  (ha : A ⊆ P18.ed G W) (hj : P18.joins W A) {x : V} (hx : x ∈ W) : P18.comp x A = W
+P18.one_part.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A : Finset (Sym2 V)} {W : Finset V}
+  (hw : W.Nonempty) (ha : A ⊆ P18.ed G W) : (P18.parts W A).card = 1 ↔ P18.joins W A
+P18.remaining.{u_1} {V : Type u_1} (A : Finset (Sym2 V)) (S : Finset V) : Finset (Sym2 V)
+P18.edge_consumed.{u_1} {V : Type u_1} [DecidableEq V] {A : Finset (Sym2 V)} {S : Finset V} {u v : V} (hu : u ∈ S)
+  (hv : v ∉ S) (he : s(u, v) ∈ A) : P18.remaining A (insert v S) ⊂ P18.remaining A S
+P18.covers.{u_1} {V : Type u_1} [Fintype V] (W : Finset V) (A : Finset (Sym2 V)) (S : Finset V) : Prop
+P18.covers_size.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A : Finset (Sym2 V)}
+  {W : Finset V} (ha : A ⊆ P18.ed G W) (S : Finset V) (hs : S ⊆ W) (hc : P18.covers W A S) :
+  W.card ≤ S.card + (P18.remaining A S).card
+P18.nullity_nonneg.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {A : Finset (Sym2 V)}
+  {W : Finset V} (ha : A ⊆ P18.ed G W) : W.card ≤ A.card + (P18.parts W A).card
+P18.joins.{u_1} {V : Type u_1} (W : Finset V) (A : Finset (Sym2 V)) : Prop
+P18.joins_closed.{u_1} {V : Type u_1} {S W : Finset V} {A : Finset (Sym2 V)} (h : P18.joins W A) (hs : S ⊆ W)
+  (hn : S.Nonempty) (hc : ∀ ⦃u v : V⦄, u ∈ S → v ∈ W → s(u, v) ∈ A → v ∈ S) : S = W
+P18.comp.{u_1} {V : Type u_1} [Fintype V] (x : V) (A : Finset (Sym2 V)) : Finset V
+P18.comp_iff.{u_1} {V : Type u_1} {A : Finset (Sym2 V)} {x : V} [Fintype V] {u : V} :
+  u ∈ P18.comp x A ↔ Relation.ReflTransGen (fun a b => s(a, b) ∈ A) x u
+P18.comp_self.{u_1} {V : Type u_1} [Fintype V] (x : V) (A : Finset (Sym2 V)) : x ∈ P18.comp x A
+P18.comp_step.{u_1} {V : Type u_1} {A : Finset (Sym2 V)} {x : V} [Fintype V] {u v : V} (hu : u ∈ P18.comp x A)
+  (he : s(u, v) ∈ A) : v ∈ P18.comp x A
+P18.comp_minimal.{u_1} {V : Type u_1} {S : Finset V} {A : Finset (Sym2 V)} {x : V} [Fintype V] (hx : x ∈ S)
+  (h : ∀ ⦃u v : V⦄, u ∈ S → s(u, v) ∈ A → v ∈ S) : P18.comp x A ⊆ S
+P18.comp_subset.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} {A : Finset (Sym2 V)} {x : V} [Fintype V]
+  (hx : x ∈ W) (ha : A ⊆ P18.ed G W) : P18.comp x A ⊆ W
+P18.comp_constant.{u_1} {V : Type u_1} {A : Finset (Sym2 V)} {x : V} [Fintype V] (p : V → Prop)
+  (h : ∀ ⦃u v : V⦄, u ∈ P18.comp x A → s(u, v) ∈ A → (p u ↔ p v)) {v : V} (hv : v ∈ P18.comp x A) : p x ↔ p v
+P18.comp_joins.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} {A : Finset (Sym2 V)} [Fintype V] [DecidableEq V]
+  (x : V) (ha : A ⊆ P18.ed G W) : P18.joins (P18.comp x A) (A ∩ P18.ed G (P18.comp x A))
+P18.comp_split.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} {A : Finset (Sym2 V)} [Fintype V] [DecidableEq V]
+  (x : V) (ha : A ⊆ P18.ed G W) : A ∩ P18.ed G (P18.comp x A) ∪ A ∩ P18.ed G (W \ P18.comp x A) = A
+P18.comp_recover.{u_1} {V : Type u_1} {G : SimpleGraph V} {S W : Finset V} {A B : Finset (Sym2 V)} {x : V} [Fintype V]
+  [DecidableEq V] (hx : x ∈ S) (ha : A ⊆ P18.ed G S) (hb : B ⊆ P18.ed G (W \ S)) (hj : P18.joins S A) :
+  P18.comp x (A ∪ B) = S
+P18.ed_disjoint.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W S : Finset V) :
+  Disjoint (P18.ed G S) (P18.ed G (W \ S))
+P18.take_left.{u_2} {α : Type u_2} [DecidableEq α] {a b s t : Finset α} (h : Disjoint s t) (ha : a ⊆ s) (hb : b ⊆ t) :
+  (a ∪ b) ∩ s = a
+P18.Weight.{u_2} (V : Type u_2) : Type u_2
+P18.conv.{u_1} {V : Type u_1} [DecidableEq V] (f g : P18.Weight V) (W : Finset V) : ℤ
+P18.eps.{u_1} {V : Type u_1} [DecidableEq V] (W : Finset V) : ℤ
+P18.mark.{u_1} {V : Type u_1} [DecidableEq V] (x : V) (f : P18.Weight V) (W : Finset V) : ℤ
+P18.conv_eps.{u_1} {V : Type u_1} [DecidableEq V] (f : P18.Weight V) : P18.conv f P18.eps = f
+P18.diff_union_right.{u_1} {V : Type u_1} [DecidableEq V] {S T : Finset V} (h : Disjoint S T) : (S ∪ T) \ S = T
+P18.diff_decomp.{u_1} {V : Type u_1} [DecidableEq V] {S T : Finset V} (W : Finset V) (h : T ⊆ S) :
+  (W \ T) \ (S \ T) = W \ S
+P18.conv_assoc.{u_1} {V : Type u_1} [DecidableEq V] (f g h : P18.Weight V) :
+  P18.conv (P18.conv f g) h = P18.conv f (P18.conv g h)
+P18.alternating.{u_1} {V : Type u_1} [DecidableEq V] (W : Finset V) : ∑ S ∈ W.powerset, (-1) ^ S.card = P18.eps W
+P18.marked_alternating.{u_1} {V : Type u_1} [DecidableEq V] (x : V) (W : Finset V) (hw : W.Nonempty) :
+  (∑ S ∈ W.powerset, if x ∈ S then -(-1) ^ S.card else 0) = if W = {x} then 1 else 0
+P18.reverseCore.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) : P18.Core G
+P18.rev_involutive.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) :
+  Function.Involutive (P18.reverseCore D E)
+P18.rev_card.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) : (↑↑(P18.reverseCore D E A)).card = (↑↑A).card
+P18.rev_moved.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) : P18.moved G ↑(P18.reverseCore D E A) = P18.moved G ↑A
+P18.rev_excess.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) : P18.excess G (P18.reverseCore D E A) = P18.excess G A
+P18.revResidual.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) : P18.Residual G A ≃ P18.Residual G (P18.reverseCore D E A)
+P18.rev_matching.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) (j : ℕ) : P18.matchingCount G (P18.reverseCore D E A) j = P18.matchingCount G A j
+P18.earlierAgree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) (m : ℕ) :
+  Prop
+P18.earlier_rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) {m : ℕ}
+  (h : P18.earlierAgree D E m) (A : P18.Core G) (hm : ∀ c ∈ ↑↑A, c.support.card < m) :
+  P18.packRises G E ↑(P18.reverseCore D E A) = P18.packRises G D ↑A
+P18.contribution.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (A : P18.Core G) (j : ℕ) (b : P18.Degree) : ℚ
+P18.zero_wrong_layer.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (A : P18.Core G) (j : ℕ) (b : P18.Degree) (h : P18.rowExcess (Fintype.card V) b ≠ P18.excess G A) :
+  P18.contribution D A j b = 0
+P18.non_single_short.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G)
+  (h : (↑↑A).card ≠ 1) (c : Equiv.Perm V) (hc : c ∈ ↑↑A) : c.support.card < P18.excess G A + 2
+P18.non_single_agree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (A : P18.Core G) (j : ℕ) (b : P18.Degree) (h : P18.earlierAgree D E (P18.rowExcess (Fintype.card V) b + 2))
+  (hk : (↑↑A).card ≠ 1) : P18.contribution D A j b = P18.contribution E (P18.reverseCore D E A) j b
+P18.correction.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (b : P18.Degree) : ℚ
+P18.correction_agree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (b : P18.Degree) (h : P18.earlierAgree D E (P18.rowExcess (Fintype.card V) b + 2)) :
+  P18.correction D b = P18.correction E b
+P18.Demand.{u_1} (V : Type u_1) : Type u_1
+P18.Raw.{u_1} (V : Type u_1) : Type u_1
+P18.respects.{u_1} {V : Type u_1} (G : SimpleGraph V) (S : P18.Demand V) (D : P18.Orient G) : Prop
+P18.admissible.{u_1} {V : Type u_1} (G : SimpleGraph V) (S : P18.Demand V) : Prop
+P18.admissible_of_respects.{u_1} {V : Type u_1} (G : SimpleGraph V) {S : P18.Demand V} {D : P18.Orient G}
+  (h : P18.respects G S D) : P18.admissible G S
+P18.mono.{u_1} {V : Type u_1} (S : P18.Demand V) : P18.Raw V
+P18.test.{u_1} {V : Type u_1} (G : SimpleGraph V) (S : P18.Demand V) (D : P18.Orient G) : ℚ
+P18.evaluate.{u_1} {V : Type u_1} (G : SimpleGraph V) : P18.Raw V →ₗ[ℚ] P18.Orient G → ℚ
+P18.evaluate_mono.{u_1} {V : Type u_1} (G : SimpleGraph V) (S : P18.Demand V) :
+  (P18.evaluate G) (P18.mono S) = P18.test G S
+P18.test_invalid.{u_1} {V : Type u_1} (G : SimpleGraph V) {S : P18.Demand V} (h : ¬P18.admissible G S) :
+  P18.test G S = 0
+P18.test_empty.{u_1} {V : Type u_1} (G : SimpleGraph V) : P18.test G ∅ = 1
+P18.respects_iff.{u_1} {V : Type u_1} (G : SimpleGraph V) {S : P18.Demand V} (D : P18.Orient G) :
+  P18.respects G S D ↔ ∀ (u v : V), (u, v) ∈ S → ↑D u v
+P18.test_mul.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S T : P18.Demand V) :
+  P18.test G (S ∪ T) = P18.test G S * P18.test G T
+P18.respects_insert.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S : P18.Demand V) (D : P18.Orient G)
+  (e : V × V) : P18.respects G (insert e S) D ↔ ↑D e.1 e.2 ∧ P18.respects G S D
+P18.test_split.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S : P18.Demand V) {u v : V} (h : G.Adj u v) :
+  P18.test G S = P18.test G (insert (u, v) S) + P18.test G (insert (v, u) S)
+P18.LocalRow.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] : P18.Raw V → Prop
+P18.relations.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] : Submodule ℚ (P18.Raw V)
+P18.local_vanishes.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] {w : P18.Raw V} (h : P18.LocalRow G w) :
+  (P18.evaluate G) w = 0
+P18.relations_le.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] : P18.relations G ≤ (P18.evaluate G).ker
+P18.Board.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] : Type u_1
+P18.slot.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S : P18.Demand V) : P18.Board G
+P18.slot_zero.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] {S : P18.Demand V} (hs : ¬P18.admissible G S) :
+  P18.slot G S = 0
+P18.slot_split.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S : P18.Demand V) {u v : V} (h : G.Adj u v) :
+  P18.slot G S = P18.slot G (insert (u, v) S) + P18.slot G (insert (v, u) S)
+P18.full.{u_1} {V : Type u_1} (G : SimpleGraph V) [Fintype V] (D : P18.Orient G) : P18.Demand V
+P18.mem_full.{u_1} {V : Type u_1} (G : SimpleGraph V) [Fintype V] {e : V × V} {D : P18.Orient G} :
+  e ∈ P18.full G D ↔ ↑D e.1 e.2
+P18.respects_full.{u_1} {V : Type u_1} (G : SimpleGraph V) [Fintype V] (D E : P18.Orient G) :
+  P18.respects G (P18.full G D) E ↔ D = E
+P18.completion.{u_1} {V : Type u_1} (G : SimpleGraph V) [Fintype V] {S : P18.Demand V} (hs : P18.admissible G S)
+  (hc : ¬∃ u v, G.Adj u v ∧ (u, v) ∉ S ∧ (v, u) ∉ S) : ∃ D, S = P18.full G D
+P18.interpret.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] : P18.Board G →ₗ[ℚ] P18.Orient G → ℚ
+P18.interpret_slot.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] (S : P18.Demand V) :
+  (P18.interpret G) (P18.slot G S) = P18.test G S
+P18.recompose.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] [Fintype V] :
+  (P18.Orient G → ℚ) →ₗ[ℚ] P18.Board G
+P18.recompose_full.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] [Fintype V] (D : P18.Orient G) :
+  (P18.recompose G) (P18.test G (P18.full G D)) = P18.slot G (P18.full G D)
+P18.recompose_test.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] [Fintype V] (S : P18.Demand V) :
+  (P18.recompose G) (P18.test G S) = P18.slot G S
+P18.raw_ext.{u_1, u_2} {V : Type u_1} {M : Type u_2} [AddCommMonoid M] [Module ℚ M] {f g : P18.Raw V →ₗ[ℚ] M}
+  (h : ∀ (S : P18.Demand V), f (P18.mono S) = g (P18.mono S)) : f = g
+P18.interpret_injective.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] [Fintype V] :
+  Function.Injective ⇑(P18.interpret G)
+P18.ker_evaluate.{u_1} {V : Type u_1} (G : SimpleGraph V) [DecidableEq V] [Fintype V] :
+  (P18.evaluate G).ker = P18.relations G
+P18.exponents_sum.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V] [DecidableEq U]
+  (G : SimpleGraph V) (H : SimpleGraph U) (o : LinearOrder (V ⊕ U)) (s : P18.Supported G × P18.Supported H) :
+  P18.exponents (P18.originalDegree (G ⊕g H) o ((P18.supportedEquiv G H) s)) =
+    P18.exponents (P18.originalDegree G (P18.leftOrder o) s.1) +
+      P18.exponents (P18.originalDegree H (P18.rightOrder o) s.2)
+P18.disconnected_product.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V]
+  [DecidableEq U] (G : SimpleGraph V) (H : SimpleGraph U) (o : LinearOrder (V ⊕ U)) :
+  P18.polyNat (G ⊕g H) o = P18.polyNat G (P18.leftOrder o) * P18.polyNat H (P18.rightOrder o)
+P18.isolated_vertices.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V] [DecidableEq U]
+  (G : SimpleGraph V) (H : SimpleGraph U) (o : LinearOrder (V ⊕ U)) (hu : ∀ (u v : U), ¬H.Adj u v) :
+  P18.polyNat (G ⊕g H) o =
+    P18.polyNat G (P18.leftOrder o) * (MvPolynomial.monomial (P18.exponents (Fintype.card U, Fintype.card U, 0))) 1
+P18.arcs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (c : Equiv.Perm V) : P18.Demand V
+P18.requests.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) : P18.Demand V
+P18.mem_arcs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {c : Equiv.Perm V} {e : V × V} :
+  e ∈ P18.arcs c ↔ e.1 ∈ c.support ∧ c e.1 = e.2
+P18.requests_edges.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) {e : V × V}
+  (he : e ∈ P18.requests G P) : G.Adj e.1 e.2
+P18.arcs_disjoint.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) :
+  (↑↑P).PairwiseDisjoint P18.arcs
+P18.positive.{u_1} {V : Type u_1} (G : SimpleGraph V) (D : P18.Orient G) (S : P18.Demand V) : Finset (V × V)
+P18.arcs_rise.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (c : Equiv.Perm V) : (P18.positive G D (P18.arcs c)).card = P18.rises (↑D) c
+P18.requests_rise.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (P : P18.Pack G) : (P18.positive G D (P18.requests G P)).card = P18.packRises G D P
+P18.demandFor.{u_1} {V : Type u_1} [DecidableEq V] (S F : P18.Demand V) : P18.Demand V
+P18.demanded_exactly.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (S F : P18.Demand V)
+  (hf : F ⊆ S) (ha : ∀ e ∈ S, G.Adj e.1 e.2) : P18.respects G (P18.demandFor S F) D ↔ F = P18.positive G D S
+P18.mask.{u_1} {V : Type u_1} [DecidableEq V] (S : P18.Demand V) (a : ℕ) : P18.Raw V
+P18.mask_value.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (S : P18.Demand V) (a : ℕ)
+  (ha : ∀ e ∈ S, G.Adj e.1 e.2) : (P18.evaluate G) (P18.mask S a) D = if (P18.positive G D S).card = a then 1 else 0
+P18.oneRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) (P : P18.Pack G) :
+  P18.Raw V
+P18.oneRow_value.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (b : P18.Degree) (P : P18.Pack G) : (P18.evaluate G) (P18.oneRow G b P) D = if P18.packDegree G D P = b then 1 else 0
+P18.incidenceRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) : P18.Raw V
+P18.row_value.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) :
+  (P18.evaluate G) (P18.incidenceRow G b) = fun D => P18.packTable G D b
+P18.onVerts.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) : SimpleGraph V
+P18.on_inside.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) : P18.inside (P18.onVerts G W) W
+P18.on_full.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} (h : P18.inside G W) : P18.onVerts G W = G
+P18.on_mono.{u_1} {V : Type u_1} {W S : Finset V} (G : SimpleGraph V) (h : S ⊆ W) : P18.onVerts G S ≤ P18.onVerts G W
+P18.restrictD.{u_1} {V : Type u_1} {G H : SimpleGraph V} (h : H ≤ G) (D : P18.Orient G) : P18.Orient H
+P18.orient_ext.{u_1} {V : Type u_1} {G : SimpleGraph V} (D E : P18.Orient G) (h : ∀ ⦃u v : V⦄, ↑D u v → ↑E u v) : D = E
+P18.sources.{u_1} {V : Type u_1} {G : SimpleGraph V} (W : Finset V) (D : P18.Orient G) : Finset V
+P18.src_iff.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} (D : P18.Orient G) {v : V} :
+  v ∈ P18.sources W D ↔ v ∈ W ∧ ∀ (u : V), ¬↑D u v
+P18.src_subset.{u_1} {V : Type u_1} {G : SimpleGraph V} (W : Finset V) (D : P18.Orient G) : P18.sources W D ⊆ W
+P18.src_nonempty.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} (hi : P18.inside G W) (D : P18.Orient G)
+  (hw : W.Nonempty) : (P18.sources W D).Nonempty
+P18.singleton_src.{u_1} {V : Type u_1} {G : SimpleGraph V} {W : Finset V} {x : V} (hi : P18.inside G W) (hx : x ∈ W)
+  (D : P18.Orient G) : P18.sources W D = {x} ↔ P18.rooted W x D
+P18.ed.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (S : Finset V) : Finset (Sym2 V)
+P18.ed_mem.{u_1} {V : Type u_1} {G : SimpleGraph V} {S : Finset V} [Fintype V] {u v : V} :
+  s(u, v) ∈ P18.ed G S ↔ u ∈ S ∧ v ∈ S ∧ G.Adj u v
+P18.ed_mono.{u_1} {V : Type u_1} {W S : Finset V} [Fintype V] (G : SimpleGraph V) (h : S ⊆ W) : P18.ed G S ⊆ P18.ed G W
+P18.src_indep.{u_1} {V : Type u_1} {G : SimpleGraph V} {W S : Finset V} [Fintype V] (D : P18.Orient (P18.onVerts G W))
+  (h : S ⊆ P18.sources W D) : P18.ed G S = ∅
+P18.putRel.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (W S : Finset V)
+  (D : P18.Orient (P18.onVerts G (W \ S))) (u v : V) : Prop
+P18.put_avoids.{u_1} {V : Type u_1} {G : SimpleGraph V} {W S : Finset V} [DecidableEq V] [Fintype V]
+  (h0 : P18.ed G S = ∅) (D : P18.Orient (P18.onVerts G (W \ S))) {u v : V} (hv : v ∈ S) : ¬P18.putRel G W S D u v
+P18.put_wf.{u_1} {V : Type u_1} {G : SimpleGraph V} {W S : Finset V} [DecidableEq V] [Fintype V] (h0 : P18.ed G S = ∅)
+  (D : P18.Orient (P18.onVerts G (W \ S))) : WellFounded (P18.putRel G W S D)
+P18.put_direction.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (W S : Finset V)
+  (D : P18.Orient (P18.onVerts G (W \ S))) (u v : V) :
+  (P18.onVerts G W).Adj u v ↔ P18.putRel G W S D u v ∨ P18.putRel G W S D v u
+P18.putSources.{u_1} {V : Type u_1} {G : SimpleGraph V} {W S : Finset V} [DecidableEq V] [Fintype V]
+  (h0 : P18.ed G S = ∅) (D : P18.Orient (P18.onVerts G (W \ S))) : P18.Orient (P18.onVerts G W)
+P18.WithSources.{u_1} {V : Type u_1} (G : SimpleGraph V) (W S : Finset V) : Type u_1
+P18.sourceEquiv.{u_1} {V : Type u_1} {G : SimpleGraph V} {W S : Finset V} [DecidableEq V] [Fintype V] (hs : S ⊆ W)
+  (h0 : P18.ed G S = ∅) : P18.Orient (P18.onVerts G (W \ S)) ≃ P18.WithSources G W S
+P18.acCount.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) : ℤ
+P18.indSign.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (G : SimpleGraph V) (W : Finset V) : ℤ
+P18.withSources_count.{u_1} {V : Type u_1} {W S : Finset V} [DecidableEq V] [Fintype V] (G : SimpleGraph V)
+  (hs : S ⊆ W) : ↑(Nat.card (P18.WithSources G W S)) = if P18.ed G S = ∅ then P18.acCount G (W \ S) else 0
+P18.acCount_empty.{u_1} {V : Type u_1} (G : SimpleGraph V) : P18.acCount G ∅ = 1
+P18.isLong.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (c : Equiv.Perm V) : Prop
+P18.Core.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Type u_1
+P18.Residual.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) : Type u_1
+P18.subpack.{u_1} {V : Type u_1} (G : SimpleGraph V) (P : P18.Pack G) (p : Equiv.Perm V → Prop) [DecidablePred p] :
+  P18.Pack G
+P18.longPart.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) : P18.Core G
+P18.matchingPart.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) :
+  P18.Residual G (P18.longPart G P)
+P18.parts_disjoint.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  (T : P18.Residual G A) : Disjoint ↑↑A ↑↑T
+P18.combine.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  (T : P18.Residual G A) : P18.Pack G
+P18.joinParts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (u : (A : P18.Core G) × P18.Residual G A) : P18.Pack G
+P18.joinParts_surjective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Function.Surjective (P18.joinParts G)
+P18.recover_long.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (u : (A : P18.Core G) × P18.Residual G A) : Finset.filter P18.isLong ↑(P18.joinParts G u) = ↑↑u.fst
+P18.recover_matching.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  (u : (A : P18.Core G) × P18.Residual G A) : {c ∈ ↑(P18.joinParts G u) | ¬P18.isLong c} = ↑↑u.snd
+P18.residual_heq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {A B : P18.Core G} (ha : A = B)
+  {T : P18.Residual G A} {U : P18.Residual G B} (h : ↑↑T = ↑↑U) : T ≍ U
+P18.joinParts_injective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Function.Injective (P18.joinParts G)
+P18.partsEquiv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (A : P18.Core G) × P18.Residual G A ≃ P18.Pack G
+P18.rises_swap.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) {u v : V}
+  (ha : G.Adj u v) : P18.rises (↑D) (Equiv.swap u v) = 1
+P18.short_rise.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  {c : Equiv.Perm V} (ha : P18.allowed G c) (h : ¬P18.isLong c) : P18.rises (↑D) c = 1
+P18.matching_moved.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {A : P18.Core G}
+  (T : P18.Residual G A) : P18.moved G ↑T = 2 * (↑↑T).card
+P18.matching_rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  {A : P18.Core G} (T : P18.Residual G A) : P18.packRises G D ↑T = (↑↑T).card
+P18.combine_moved.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  (T : P18.Residual G A) : P18.moved G (P18.combine G A T) = P18.moved G ↑A + 2 * (↑↑T).card
+P18.combine_rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (A : P18.Core G) (T : P18.Residual G A) : P18.packRises G D (P18.combine G A T) = P18.packRises G D ↑A + (↑↑T).card
+P18.moved_le.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) :
+  P18.moved G P ≤ Fintype.card V
+P18.groupedDegree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (A : P18.Core G) (j : ℕ) : P18.Degree
+P18.grouped_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (A : P18.Core G)
+  (T : P18.Residual G A) : P18.packDegree G D (P18.combine G A T) = P18.groupedDegree G D A (↑↑T).card
+P18.matchingCount.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) (j : ℕ) : ℕ
+P18.count_by_matching.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  (f : ℕ → ℚ) : ∑ T, f (↑↑T).card = ∑ j ∈ Finset.range (Fintype.card V + 1), ↑(P18.matchingCount G A j) * f j
+P18.matchedTable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (b : P18.Degree) : ℚ
+P18.packing_expansion.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) :
+  P18.packTable G D = P18.matchedTable G D
+P18.excess.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) : ℕ
+P18.long_len.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) {c : Equiv.Perm V}
+  (hc : c ∈ ↑↑A) : 3 ≤ c.support.card
+P18.moved_excess.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) :
+  P18.moved G ↑A = P18.excess G A + 2 * (↑↑A).card
+P18.excess_at.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) {c : Equiv.Perm V}
+  (hc : c ∈ ↑↑A) : P18.excess G A = ∑ d ∈ (↑↑A).erase c, (d.support.card - 2) + (c.support.card - 2)
+P18.shorter_if_another.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  {c d : Equiv.Perm V} (hc : c ∈ ↑↑A) (hd : d ∈ ↑↑A) (hn : d ≠ c) : c.support.card < P18.excess G A + 2
+P18.leading_singleton.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G)
+  {c : Equiv.Perm V} (hc : c ∈ ↑↑A) (hm : c.support.card = P18.excess G A + 2) : ↑↑A = {c}
+P18.rowExcess (n : ℕ) (b : P18.Degree) : ℕ
+P18.excess_of_row.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (A : P18.Core G) {j : ℕ} (hj : P18.matchingCount G A j ≠ 0) :
+  P18.rowExcess (Fintype.card V) (P18.groupedDegree G D A j) = P18.excess G A
+P18.original_expansion.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  P18.original G o = P18.matchedTable G (P18.induce G o)
+P18.lead.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (b : P18.Degree) : ℚ
+P18.table_split.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (b : P18.Degree) : P18.packTable G D b = P18.lead D b + P18.correction D b
+P18.cell (n m j a : ℕ) : P18.Degree
+P18.cell_layer {n m j a : ℕ} (hm : 3 ≤ m) (hn : m + 2 * j ≤ n) : P18.rowExcess n (P18.cell n m j a) + 2 = m
+P18.match_fits.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) {i : ℕ}
+  (h : P18.matchingCount G A i ≠ 0) : P18.moved G ↑A + 2 * i ≤ Fintype.card V
+P18.cell_single.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (A : P18.Core G)
+  (hs : (↑↑A).card = 1) {m i j a : ℕ} (hn : m + 2 * j ≤ Fintype.card V) (hi : P18.matchingCount G A i ≠ 0) :
+  P18.groupedDegree G D A i = P18.cell (Fintype.card V) m j a ↔ i = j ∧ P18.moved G ↑A = m ∧ P18.packRises G D ↑A = a
+P18.oneColumn.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (A : P18.Core G)
+  (m j a : ℕ) : ℚ
+P18.sum_column.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (A : P18.Core G)
+  (hs : (↑↑A).card = 1) {m j a : ℕ} (hn : m + 2 * j ≤ Fintype.card V) :
+  ∑ i ∈ Finset.range (Fintype.card V + 1), P18.contribution D A i (P18.cell (Fintype.card V) m j a) =
+    P18.oneColumn D A m j a
+P18.linearPart.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (m j a : ℕ) : ℚ
+P18.lead_linear.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) {m j a : ℕ}
+  (hn : m + 2 * j ≤ Fintype.card V) : P18.lead D (P18.cell (Fintype.card V) m j a) = P18.linearPart D m j a
+P18.row_balance.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (b : P18.Degree) :
+  P18.packTable G D b = P18.packTable G E b ↔ P18.lead D b - P18.lead E b = P18.correction E b - P18.correction D b
+P18.cell_balance.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) {m j a : ℕ}
+  (hn : m + 2 * j ≤ Fintype.card V) :
+  have b := P18.cell (Fintype.card V) m j a;
+  P18.packTable G D b = P18.packTable G E b ↔
+    P18.linearPart D m j a - P18.linearPart E m j a = P18.correction E b - P18.correction D b
+P18.first_balance.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) {m j a : ℕ}
+  (hm : 3 ≤ m) (hn : m + 2 * j ≤ Fintype.card V) (h : P18.earlierAgree D E m) :
+  have b := P18.cell (Fintype.card V) m j a;
+  P18.packTable G D b = P18.packTable G E b ↔ P18.linearPart D m j a = P18.linearPart E m j a
+P18.full_balance_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.bound G ↔
+    ∀ (D E : P18.Orient G),
+      (∀ b ∈ P18.box (Fintype.card V), P18.lead D b - P18.lead E b = P18.correction E b - P18.correction D b) →
+        P18.similar D E
+P18.SubgraphData.{u_2} (V : Type u_2) : Type u_2
+P18.allBlocks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Finset (P18.SubgraphData V)
+P18.allBlocks_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {H : P18.SubgraphData V} :
+  H ∈ P18.allBlocks G ↔ P18.maximalBlock G H.1 H.2
+P18.tutteOn.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (H : P18.SubgraphData V) : MvPolynomial Bool ℤ
+P18.blockFactor.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (H : P18.SubgraphData V) : ℕ
+P18.N.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ℕ
+P18.singleton_of_empty.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {H : P18.SubgraphData V}
+  (h : H ∈ P18.allBlocks G) (he : H.2 = ∅) : ∃ x, H.1 = {x}
+P18.singleton_tutte.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (x : V) : P18.tutteOn ({x}, ∅) = 1
+P18.empty_factor.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {H : P18.SubgraphData V}
+  (h : H ∈ P18.allBlocks G) (he : H.2 = ∅) : P18.blockFactor H = 1
+P18.nonemptyBlocks.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Finset (P18.SubgraphData V)
+P18.tutte_product.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.tutteBound G = ∏ H ∈ P18.nonemptyBlocks G, P18.blockFactor H
+P18.bound_eq_N.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : P18.bound G = P18.N G
+P18.all_similarity_classes.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.signature ∘ P18.induce G)).ncard = P18.N G
+P18.all_upper.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard ≤ P18.N G
+P18.exact_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = Module.finrank ℚ ↥(P18.words G (P18.N G - 1))
+P18.question_8_4.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.N G ↔
+    ∀ (B : P18.Block G) (c d : Equiv.Perm V), (P18.relations G).mkQ (P18.productRow B c d) ∈ P18.words G (P18.N G - 1)
+P18.box (n : ℕ) : Finset P18.Degree
+P18.rises_le.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D : V → V → Prop) (c : Equiv.Perm V) :
+  P18.rises D c ≤ c.support.card
+P18.pack_degree_box.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (P : P18.Pack G) : P18.packDegree G D P ∈ P18.box (Fintype.card V)
+P18.table_outside.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  {b : P18.Degree} (h : b ∉ P18.box (Fintype.card V)) : P18.packTable G D b = 0
+P18.longRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) (j : ℕ)
+  (b : P18.Degree) : P18.Raw V
+P18.long_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (A : P18.Core G)
+  (j : ℕ) (b : P18.Degree) : (P18.evaluate G) (P18.longRow G A j b) D = if P18.groupedDegree G D A j = b then 1 else 0
+P18.weightRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) (j : ℕ)
+  (b : P18.Degree) : P18.Raw V
+P18.matchedRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) : P18.Raw V
+P18.matched_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) :
+  (P18.evaluate G) (P18.matchedRow G b) = fun D => P18.packTable G D b
+P18.matched_equals_incidence.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (b : P18.Degree) :
+  (P18.relations G).mkQ (P18.matchedRow G b) = (P18.relations G).mkQ (P18.incidenceRow G b)
+P18.weight_layer.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) (j : ℕ)
+  (b : P18.Degree) (h : P18.weightRow G A j b ≠ 0) :
+  P18.rowExcess (Fintype.card V) b = P18.excess G A ∧ b.1 - b.2.1 = (↑↑A).card + j
+P18.split_length.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A : P18.Core G) (j : ℕ)
+  (b : P18.Degree) (h : P18.weightRow G A j b ≠ 0) {c : Equiv.Perm V} (hc : c ∈ ↑↑A) :
+  c.support.card = P18.rowExcess (Fintype.card V) b + 2 ∧ ↑↑A = {c} ∧ j + 1 = b.1 - b.2.1 ∨
+    c.support.card < P18.rowExcess (Fintype.card V) b + 2
+P18.edgeSwap.{u_1} {V : Type u_1} [DecidableEq V] : Sym2 V → Equiv.Perm V
+P18.edgeSwap_pair.{u_1} {V : Type u_1} [DecidableEq V] (u v : V) : P18.edgeSwap s(u, v) = Equiv.swap u v
+P18.edgeSwap_support.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {e : Sym2 V}
+  (he : e ∈ P18.edgesOf G) : (P18.edgeSwap e).support = e.toFinset
+P18.edgeSwap_used.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {e : Sym2 V}
+  (he : e ∈ P18.edgesOf G) : P18.used (P18.edgeSwap e) = {e}
+P18.edgeSwap_inj.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} :
+  Set.InjOn P18.edgeSwap ↑(P18.edgesOf G)
+P18.edgeSwap_properties.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {e : Sym2 V}
+  (he : e ∈ P18.edgesOf G) : (P18.edgeSwap e).IsCycle ∧ P18.allowed G (P18.edgeSwap e) ∧ ¬P18.isLong (P18.edgeSwap e)
+P18.swap_witness.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {c : Equiv.Perm V}
+  (ha : P18.allowed G c) (h : ¬P18.isLong c) : ∃ e ∈ P18.edgesOf G, P18.edgeSwap e = c
+P18.EdgeMatching.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) : Type u_1
+P18.swapsOf.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G)
+  (M : P18.EdgeMatching A) : P18.Residual G A
+P18.edgesOfSwaps.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G)
+  (T : P18.Residual G A) : P18.EdgeMatching A
+P18.matchingEquiv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) :
+  P18.EdgeMatching A ≃ P18.Residual G A
+P18.matching_card.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G)
+  (M : P18.EdgeMatching A) : (↑↑((P18.matchingEquiv A) M)).card = (↑M).card
+P18.MatchJ.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) (j : ℕ) : Type u_1
+P18.matchJEquiv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) (j : ℕ) :
+  P18.MatchJ A j ≃ P18.SwapJ A j
+P18.residual_matching_number.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G)
+  (j : ℕ) : P18.matchingCount G A j = Nat.card (P18.MatchJ A j)
+P18.inseparable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V)
+  (A : Finset (Sym2 V)) : Prop
+P18.maximalBlock.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V)
+  (A : Finset (Sym2 V)) : Prop
+P18.path_in_set.{u_1} {V : Type u_1} {W : Finset V} {A : Finset (Sym2 V)} (hj : P18.joins W A) {u v : V} (hu : u ∈ W)
+  (hv : v ∈ W) : Relation.ReflTransGen (fun a b => a ∈ W ∧ b ∈ W ∧ s(a, b) ∈ A) u v
+P18.incident_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {W : Finset V}
+  {A : Finset (Sym2 V)} (h : P18.inseparable G W A) {w u v : V} (hu : s(w, u) ∈ A) (hv : s(w, v) ∈ A) :
+  P18.block G s(w, u) = P18.block G s(w, v)
+P18.ed_endpoints.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {W : Finset V}
+  {A : Finset (Sym2 V)} {x : V} (h : A ⊆ P18.ed G W) (hx : x ∈ P18.vertices A) : x ∈ W
+P18.inc_sub.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {W : Finset V} {A : Finset (Sym2 V)}
+  (h : P18.inseparable G W A) (B : P18.Block G) (hn : (A ∩ ↑B).Nonempty) : W ⊆ P18.vertices ↑B ∧ A ⊆ ↑B
+P18.block_insep.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.inseparable G (P18.vertices ↑B) ↑B
+P18.block_maximal.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.maximalBlock G (P18.vertices ↑B) ↑B
+P18.maximal_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {W : Finset V}
+  {A : Finset (Sym2 V)} (h : P18.maximalBlock G W A) (hn : A.Nonempty) : ∃ B, W = P18.vertices ↑B ∧ A = ↑B
+P18.polyNat.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  MvPolynomial P18.Var ℕ
+P18.map_poly.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  (MvPolynomial.map (Nat.castRingHom ℚ)) (P18.polyNat G o) = P18.eulerian G o
+P18.natural_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = (Set.range (P18.eulerian G)).ncard
+P18.question84_natural.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔
+    ∀ (B : P18.Block G) (c d : Equiv.Perm V),
+      P18.genuine G B c → P18.genuine G B d → (P18.relations G).mkQ (P18.productRow B c d) ∈ P18.words G (P18.N G - 1)
+P18.count_natural.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = Module.finrank ℚ ↥(P18.words G (P18.N G - 1))
+P18.empty_natural.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [IsEmpty V] (o : LinearOrder V) :
+  P18.polyNat G o = 1
+P18.independent_test.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔ P18.recoversProducts G
+P18.sameSide.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) (w : V)
+  (S : Finset V) : Prop
+P18.touches.{u_1} {V : Type u_1} (S : Finset V) (e : Sym2 V) : Prop
+P18.constant_after_delete.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {w : V}
+  (B : P18.Block G) (hs : P18.sameSide B w S) {c : Equiv.Perm V} (hc : c.IsCycle) (ha : P18.allowed (P18.graphB B) c)
+  {u v : V} (hu : u ∈ c.support) (hv : v ∈ c.support) (hu' : u ≠ w) (hv' : v ≠ w) : u ∈ S ↔ v ∈ S
+P18.spread_after_delete.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {w : V}
+  (B : P18.Block G) (hw : w ∉ S) (hs : P18.sameSide B w S) {c : Equiv.Perm V} (hc : c.IsCycle) (ha : P18.allowed G c)
+  {e f : Sym2 V} (he : e ∈ P18.used c) (hf : f ∈ P18.used c) (hb : e ∈ ↑B) (h : P18.touches S e) : P18.touches S f
+P18.touch_connected.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {w : V}
+  (B : P18.Block G) (hw : w ∉ S) (hs : P18.sameSide B w S) {e f : Sym2 V} (h : Relation.EqvGen (P18.coCycle G) e f)
+  (hb : P18.block G e = ↑B) : P18.touches S e ↔ P18.touches S f
+P18.block_no_cut.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) (w : V) :
+  P18.joins ((P18.vertices ↑B).erase w) ↑B
+P18.original.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) (b : P18.Degree) :
+  ℚ
+P18.packTable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (b : P18.Degree) :
+  ℚ
+P18.table_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  P18.original G o = P18.packTable G (P18.induce G o)
+P18.same_range.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Set.range (P18.original G) = Set.range (P18.packTable G)
+P18.packingRank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ℕ
+P18.count_by_rank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.original G)).ncard = P18.packingRank G
+P18.Orient.{u_1} {V : Type u_1} (G : SimpleGraph V) : Type u_1
+P18.induce.{u_1} {V : Type u_1} (G : SimpleGraph V) [Finite V] (o : LinearOrder V) : P18.Orient G
+P18.induce_surjective.{u_1} {V : Type u_1} (G : SimpleGraph V) [Finite V] : Function.Surjective (P18.induce G)
+P18.allowed.{u_1} {V : Type u_1} (G : SimpleGraph V) (s : Equiv.Perm V) : Prop
+P18.Supported.{u_1} {V : Type u_1} (G : SimpleGraph V) : Type u_1
+P18.Pack.{u_1} {V : Type u_1} (G : SimpleGraph V) : Type u_1
+P18.allowed_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (s : Equiv.Perm V) :
+  P18.allowed G s ↔ ∀ v ∈ s.support, G.Adj v (s v)
+P18.factor_allowed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {s c : Equiv.Perm V}
+  (h : P18.allowed G s) (hc : c ∈ s.cycleFactorsFinset) : P18.allowed G c
+P18.allowed_of_factors.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {s : Equiv.Perm V}
+  (h : ∀ c ∈ s.cycleFactorsFinset, P18.allowed G c) : P18.allowed G s
+P18.decompose.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (s : P18.Supported G) : P18.Pack G
+P18.assemble.{u_1} {V : Type u_1} (G : SimpleGraph V) (P : P18.Pack G) : Equiv.Perm V
+P18.factors_assemble.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) :
+  (P18.assemble G P).cycleFactorsFinset = ↑P
+P18.assemble_allowed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) :
+  P18.allowed G (P18.assemble G P)
+P18.cycleEquiv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : P18.Supported G ≃ P18.Pack G
+P18.moved.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (P : P18.Pack G) : ℕ
+P18.rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D : V → V → Prop) (c : Equiv.Perm V) : ℕ
+P18.packRises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) (P : P18.Pack G) :
+  ℕ
+P18.fixed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (s : Equiv.Perm V) : ℕ
+P18.exc.{u_1} {V : Type u_1} [Fintype V] (o : LinearOrder V) (s : Equiv.Perm V) : ℕ
+P18.support_union.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (s : Equiv.Perm V) :
+  s.support = s.cycleFactorsFinset.biUnion Equiv.Perm.support
+P18.disjoint_supports.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (s : Equiv.Perm V) :
+  (↑s.cycleFactorsFinset).PairwiseDisjoint Equiv.Perm.support
+P18.moved_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (s : P18.Supported G) :
+  P18.moved G (P18.decompose G s) = (↑s).support.card
+P18.fixed_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (s : P18.Supported G) :
+  P18.fixed ↑s = Fintype.card V - P18.moved G (P18.decompose G s)
+P18.sum_rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D : V → V → Prop) (s : Equiv.Perm V) :
+  P18.rises D s = ∑ c ∈ s.cycleFactorsFinset, P18.rises D c
+P18.exc_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V)
+  (s : P18.Supported G) : P18.exc o ↑s = P18.packRises G (P18.induce G o) (P18.decompose G s)
+P18.Degree : Type
+P18.originalDegree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V)
+  (s : P18.Supported G) : P18.Degree
+P18.packDegree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G)
+  (P : P18.Pack G) : P18.Degree
+P18.degree_preserved.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V)
+  (s : P18.Supported G) : P18.originalDegree G o s = P18.packDegree G (P18.induce G o) ((P18.cycleEquiv G) s)
+P18.suffix_witness.{u_1} {V : Type u_1} {R : V → V → Prop} {x y : V} {L : List V} (hd : L.Nodup) (hc : List.IsChain R L)
+  (hn : L ≠ []) (he : L.getLast hn = y) (hx : x ∈ L) :
+  ∃ l, (x :: l).Nodup ∧ List.IsChain R (x :: l) ∧ (x :: l).getLast ⋯ = y
+P18.simple_path.{u_1} {V : Type u_1} {R : V → V → Prop} {x y : V} (h : Relation.ReflTransGen R x y) :
+  ∃ l, (x :: l).Nodup ∧ List.IsChain R (x :: l) ∧ (x :: l).getLast ⋯ = y
+P18.path_follows.{u_1} {V : Type u_1} {R : V → V → Prop} {x y : V} [Fintype V] [DecidableEq V] {l : List V}
+  (hd : (y :: l).Nodup) (hc : List.IsChain R (y :: l)) (he : (y :: l).getLast ⋯ = x) {v : V}
+  (hv : v ∈ (y :: l).formPerm.support) (h : v ≠ x) : R v ((y :: l).formPerm v)
+P18.cycle_through.{u_1} {V : Type u_1} {R : V → V → Prop} {x y : V} [Fintype V] [DecidableEq V] (hxy : x ≠ y)
+  (he : R x y) (h : Relation.ReflTransGen R y x) : ∃ c, c.IsCycle ∧ c x = y ∧ ∀ v ∈ c.support, R v (c v)
+P18.wf_of_no_cycle.{u_1} {V : Type u_1} {R : V → V → Prop} [Fintype V] [DecidableEq V] (hn : ∀ (x : V), ¬R x x)
+  (hc : ∀ (c : Equiv.Perm V), c.IsCycle → (∀ v ∈ c.support, R v (c v)) → False) : WellFounded R
+P18.no_cycle_of_wf.{u_1} {V : Type u_1} {R : V → V → Prop} [Fintype V] [DecidableEq V] (hw : WellFounded R)
+  {c : Equiv.Perm V} (hc : c.IsCycle) (h : ∀ v ∈ c.support, R v (c v)) : False
+P18.Var : Type
+P18.exponents : P18.Degree ≃ (P18.Var →₀ ℕ)
+P18.readCoeffs (p : MvPolynomial P18.Var ℚ) (b : P18.Degree) : ℚ
+P18.readCoeffs_injective : Function.Injective P18.readCoeffs
+P18.eulerian.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  MvPolynomial P18.Var ℚ
+P18.eulerian_coeff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o : LinearOrder V) :
+  P18.readCoeffs (P18.eulerian G o) = P18.original G o
+P18.polynomial_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = (Set.range (P18.original G)).ncard
+P18.eulerian_rank.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.localRank G
+P18.question84.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.bound G ↔ P18.localRank G = P18.bound G
+P18.pairwise_sign.{u_1} {α : Type u_1} (p q : α → ℤ) : (∀ (a b : α), p a * p b = q a * q b) ↔ p = q ∨ p = -q
+P18.signedRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (c : Equiv.Perm V) : P18.Raw V
+P18.blockRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) (c : Equiv.Perm V) :
+  P18.Raw V
+P18.productRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  (c d : Equiv.Perm V) : P18.Raw V
+P18.test_arc.{u_1} {V : Type u_1} {G : SimpleGraph V} (D : P18.Orient G) (u v : V) :
+  P18.test G {(u, v)} D = if ↑D u v then 1 else 0
+P18.signed_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (c : Equiv.Perm V) : (P18.evaluate G) (P18.signedRow c) D = ↑(P18.circulation (↑D) c)
+P18.block_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (B : P18.Block G)
+  (c : Equiv.Perm V) : (P18.evaluate G) (P18.blockRow B c) D = ↑(P18.profile (P18.restriction D B) c)
+P18.product_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (B : P18.Block G) (c d : Equiv.Perm V) :
+  (P18.evaluate G) (P18.productRow B c d) D =
+    ↑(P18.profile (P18.restriction D B) c * P18.profile (P18.restriction D B) d)
+P18.similar_iff_products.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) :
+  P18.similar D E ↔
+    ∀ (B : P18.Block G) (c d : Equiv.Perm V),
+      (P18.evaluate G) (P18.productRow B c d) D = (P18.evaluate G) (P18.productRow B c d) E
+P18.visible_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (r : P18.Raw V) :
+  (P18.relations G).mkQ r ∈ P18.visible G ↔
+    ∀ (D E : P18.Orient G), P18.packTable G D = P18.packTable G E → (P18.evaluate G) r D = (P18.evaluate G) r E
+P18.recoversProducts.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Prop
+P18.attains_iff_products.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.attains G ↔ P18.recoversProducts G
+P18.question84_products.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.bound G ↔ P18.recoversProducts G
+P18.generated.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) : Subalgebra ℚ (A → ℚ)
+P18.coord_mem.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) (i : I) : (fun x => f x i) ∈ P18.generated f
+P18.const_mem.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) (r : ℚ) : (fun x => r) ∈ P18.generated f
+P18.eval_eq.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) {x y : A} (h : f x = f y) {g : A → ℚ}
+  (hg : g ∈ P18.generated f) : g x = g y
+P18.separating_factor.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) (a b : ↑(Set.range f)) (h : b ≠ a) :
+  ∃ g ∈ P18.generated f, (∀ (x : A), f x = ↑a → g x = 1) ∧ ∀ (x : A), f x = ↑b → g x = 0
+P18.factor_family.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) (a b : ↑(Set.range f)) :
+  ∃ g ∈ P18.generated f, (∀ (x : A), f x = ↑a → g x = 1) ∧ (b ≠ a → ∀ (x : A), f x = ↑b → g x = 0)
+P18.peak_mem.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] (a : ↑(Set.range f)) :
+  (fun x => if Set.rangeFactorization f x = a then 1 else 0) ∈ P18.generated f
+P18.pull_mem.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] (g : ↑(Set.range f) → ℚ) :
+  (fun x => g (Set.rangeFactorization f x)) ∈ P18.generated f
+P18.pull.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] :
+  (↑(Set.range f) → ℚ) →ₗ[ℚ] ↥(P18.generated f)
+P18.pull_injective.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] :
+  Function.Injective ⇑(P18.pull f)
+P18.pull_surjective.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] :
+  Function.Surjective ⇑(P18.pull f)
+P18.finrank_generated.{u_1, u_2} {A : Type u_1} {I : Type u_2} (f : A → I → ℚ) [Finite A] :
+  Module.finrank ℚ ↥(P18.generated f) = (Set.range f).ncard
+P18.unsigned.{u_1} {α : Type u_1} [DecidableEq (α → ℤ)] (z : α → ℤ) : Finset (α → ℤ)
+P18.unsigned_neg.{u_1} {α : Type u_1} [DecidableEq (α → ℤ)] (z : α → ℤ) : P18.unsigned (-z) = P18.unsigned z
+P18.unsigned_fiber.{u_1} {α : Type u_1} [DecidableEq (α → ℤ)] (S : Finset (α → ℤ)) (hs : ∀ z ∈ S, -z ∈ S)
+  {a : Finset (α → ℤ)} (ha : a ∈ Finset.image P18.unsigned S) : {z ∈ S | P18.unsigned z = a} = a
+P18.unsigned_card.{u_1} {α : Type u_1} [DecidableEq (α → ℤ)] (z : α → ℤ) :
+  ((P18.unsigned z).card + if P18.unsigned z = {0} then 1 else 0) = 2
+P18.image_unsigned_card.{u_1} {α : Type u_1} [DecidableEq (α → ℤ)] (S : Finset (α → ℤ)) (hs : ∀ z ∈ S, -z ∈ S) :
+  (Finset.image P18.unsigned S).card = (S.card + 1) / 2
+P18.backwards.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) : P18.Orient G
+P18.backwards_profile.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) :
+  P18.profile (P18.backwards D) = -P18.profile D
+P18.orbit_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range P18.orbit).ncard = ((Set.range P18.profile).ncard + 1) / 2
+P18.block_orbit_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (Set.range P18.orbit).ncard = (P18.tutte10 ↑B + 1) / 2
+P18.inside.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) : Prop
+P18.connectedOn.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) : Prop
+P18.rooted.{u_1} {V : Type u_1} {G : SimpleGraph V} (W : Finset V) (x : V) (D : P18.Orient G) : Prop
+P18.edge_of_orient.{u_1} {V : Type u_1} {G : SimpleGraph V} (D : P18.Orient G) {u v : V} (h : ↑D u v) : G.Adj u v
+P18.reverse_absent.{u_1} {V : Type u_1} {G : SimpleGraph V} (D : P18.Orient G) {u v : V} (h : ↑D u v) : ¬↑D v u
+P18.path_reverse.{u_1} {V : Type u_1} {R S : V → V → Prop} {u v : V} (f : ∀ ⦃a b : V⦄, R a b → S b a)
+  (h : Relation.ReflTransGen R u v) : Relation.ReflTransGen S v u
+P18.closed_cycle.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {c : Equiv.Perm V} (hc : c.IsCycle) (p : V → Prop)
+  (step : ∀ v ∈ c.support, p v → p (c v)) {u v : V} (hu : u ∈ c.support) (hv : v ∈ c.support) (h : p u) : p v
+P18.rooted_subset.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] {W : Finset V} {x : V}
+  (hi : P18.inside G W) (D E : P18.Orient G) (hd : P18.rooted W x D) (he : P18.rooted W x E)
+  (hp : P18.profile D = P18.profile E) ⦃u v : V⦄ : ↑D u v → ↑E u v
+P18.rooted_unique.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] {W : Finset V} {x : V}
+  (hi : P18.inside G W) (D E : P18.Orient G) (hd : P18.rooted W x D) (he : P18.rooted W x E)
+  (hp : P18.profile D = P18.profile E) : D = E
+P18.cutRel.{u_1} {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (D : P18.Orient G) (S : Finset V) (u v : V) : Prop
+P18.cut_direction.{u_1} {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (D : P18.Orient G) (S : Finset V) (u v : V) :
+  G.Adj u v ↔ P18.cutRel D S u v ∨ P18.cutRel D S v u
+P18.cut_wf.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (D : P18.Orient G) (S : Finset V) :
+  WellFounded (P18.cutRel D S)
+P18.pushCut.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (D : P18.Orient G) (S : Finset V) :
+  P18.Orient G
+P18.cut_potential.{u_1} {V : Type u_1} {G : SimpleGraph V} [DecidableEq V] (D : P18.Orient G) (S : Finset V)
+  (hs : ∀ ⦃a b : V⦄, a ∈ S → ↑D a b → b ∈ S) {u v : V} (h : G.Adj u v) :
+  ((if P18.cutRel D S u v then 1 else 0) + if v ∈ S then 1 else 0) = (if ↑D u v then 1 else 0) + if u ∈ S then 1 else 0
+P18.cut_profile.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (D : P18.Orient G) (S : Finset V)
+  (hs : ∀ ⦃a b : V⦄, a ∈ S → ↑D a b → b ∈ S) : P18.profile (P18.pushCut D S) = P18.profile D
+P18.seen.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] (D : P18.Orient G) (x : V) : Finset V
+P18.mem_seen.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] {x : V} (D : P18.Orient G) {v : V} :
+  v ∈ P18.seen D x ↔ Relation.ReflTransGen (↑D) x v
+P18.seen_closed.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] {x : V} (D : P18.Orient G) {u v : V}
+  (hu : u ∈ P18.seen D x) (h : ↑D u v) : v ∈ P18.seen D x
+P18.seen_inside.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] {W : Finset V} {x : V} (hi : P18.inside G W)
+  (hx : x ∈ W) (D : P18.Orient G) : P18.seen D x ⊆ W
+P18.seen_subset.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] (D : P18.Orient G) (x : V) :
+  P18.seen D x ⊆ P18.seen (P18.pushCut D (P18.seen D x)) x
+P18.rooted_exists.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] {W : Finset V} {x : V}
+  (hi : P18.inside G W) (hc : P18.connectedOn G W) (hx : x ∈ W) (D : P18.Orient G) :
+  ∃ E, P18.rooted W x E ∧ P18.profile E = P18.profile D
+P18.RootOr.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) (x : V) : Type u_1
+P18.rootEquiv.{u_1} {V : Type u_1} {G : SimpleGraph V} [Fintype V] [DecidableEq V] {W : Finset V} {x : V}
+  (hi : P18.inside G W) (hc : P18.connectedOn G W) (hx : x ∈ W) : P18.RootOr G W x ≃ ↑(Set.range P18.profile)
+P18.realize.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (a : P18.Classes G) : P18.Orient G
+P18.realize_spec.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (a : P18.Classes G) :
+  P18.signature (P18.realize G a) = a
+P18.classValue.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (a : P18.Classes G) :
+  ↑(Set.range (P18.packTable G))
+P18.class_value.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (D : P18.Orient G) :
+  P18.classValue G (P18.signature D) = Set.rangeFactorization (P18.packTable G) D
+P18.class_value_surjective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Function.Surjective (P18.classValue G)
+P18.table_card.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Nat.card ↑(Set.range (P18.packTable G)) = (Set.range (P18.original G)).ncard
+P18.upper_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard ≤ P18.bound G
+P18.attains_iff_class_injective.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.attains G ↔ Function.Injective (P18.classValue G)
+P18.attains_iff_separates.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.attains G ↔ ∀ (D E : P18.Orient G), P18.packTable G D = P18.packTable G E → P18.similar D E
+P18.attains_iff_matching.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.attains G ↔ ∀ (D E : P18.Orient G), P18.matchedTable G D = P18.matchedTable G E → P18.similar D E
+P18.attains_iff_order_similar.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.bound G ↔
+    ∀ (o p : LinearOrder V), P18.eulerian G o = P18.eulerian G p → P18.similar (P18.induce G o) (P18.induce G p)
+P18.allowed_inverse.{u_1} {V : Type u_1} {G : SimpleGraph V} {c : Equiv.Perm V} (h : P18.allowed G c) :
+  P18.allowed G c⁻¹
+P18.rises_complement.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  {c : Equiv.Perm V} (ha : P18.allowed G c) : P18.rises (↑D) c + P18.rises (↑D) c⁻¹ = c.support.card
+P18.circulation.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D : V → V → Prop) (c : Equiv.Perm V) : ℤ
+P18.profile.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) (c : Equiv.Perm V) :
+  ℤ
+P18.orbit.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) :
+  Finset (Equiv.Perm V → ℤ)
+P18.orbit_eq.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) :
+  P18.orbit D = P18.orbit E ↔ P18.profile D = P18.profile E ∨ P18.profile D = -P18.profile E
+P18.turn.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D E : V → V → Prop) (c : Equiv.Perm V) : Equiv.Perm V
+P18.turn_inv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D E : V → V → Prop) : Function.Involutive (P18.turn D E)
+P18.turnEquiv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D E : V → V → Prop) : Equiv.Perm (Equiv.Perm V)
+P18.turn_cases.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D E : V → V → Prop) (c : Equiv.Perm V) :
+  (P18.turnEquiv D E) c = c ∨ (P18.turnEquiv D E) c = c⁻¹
+P18.support_turn.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (D E : V → V → Prop) (c : Equiv.Perm V) :
+  ((P18.turnEquiv D E) c).support = c.support
+P18.rise_turn.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  {c : Equiv.Perm V} (ha : P18.allowed G c)
+  (h : P18.circulation (↑D) c = P18.circulation (↑E) c ∨ P18.circulation (↑D) c = -P18.circulation (↑E) c) :
+  P18.rises (↑E) ((P18.turnEquiv ↑D ↑E) c) = P18.rises (↑D) c
+P18.turnPack.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : V → V → Prop)
+  (P : P18.Pack G) : P18.Pack G
+P18.pack_inv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : V → V → Prop) :
+  Function.Involutive (P18.turnPack D E)
+P18.sameAbs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) : Prop
+P18.turn_degree.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (h : P18.sameAbs D E) (P : P18.Pack G) : P18.packDegree G E (P18.turnPack (↑D) (↑E) P) = P18.packDegree G D P
+P18.table_of_abs.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (h : P18.sameAbs D E) : P18.packTable G D = P18.packTable G E
+P18.Family.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Type u_1
+P18.patch.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) (u v : V) : Prop
+P18.patch_edge.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) {u v : V}
+  (h : P18.patch F u v) : G.Adj u v
+P18.patch_at.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) (B : P18.Block G)
+  {u v : V} (ha : (P18.graphB B).Adj u v) (h : P18.patch F u v) : ↑(F B) u v
+P18.patch_wf.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) :
+  WellFounded (P18.patch F)
+P18.patch_direction.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) (u v : V) :
+  G.Adj u v ↔ P18.patch F u v ∨ P18.patch F v u
+P18.patched.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G) : P18.Orient G
+P18.restriction.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (B : P18.Block G) : P18.Orient (P18.graphB B)
+P18.patch_restrict.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (F : P18.Family G)
+  (B : P18.Block G) : P18.restriction (P18.patched F) B = F B
+P18.restrict_rises.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (B : P18.Block G) {c : Equiv.Perm V} (h : P18.allowed (P18.graphB B) c) :
+  P18.rises (↑(P18.restriction D B)) c = P18.rises (↑D) c
+P18.restrict_profile.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G)
+  (B : P18.Block G) {c : Equiv.Perm V} (hc : c.IsCycle) (ha : P18.allowed (P18.graphB B) c) :
+  P18.profile (P18.restriction D B) c = P18.circulation (↑D) c
+P18.Classes.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : Type u_1
+P18.signature.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D : P18.Orient G) : P18.Classes G
+P18.similar.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) : Prop
+P18.signature_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G) :
+  P18.signature D = P18.signature E ↔ P18.similar D E
+P18.signature_onto.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Function.Surjective P18.signature
+P18.abs_of_similar.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (h : P18.similar D E) : P18.sameAbs D E
+P18.similar_table.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (D E : P18.Orient G)
+  (h : P18.similar D E) : P18.packTable G D = P18.packTable G E
+P18.similar_eulerian.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (o p : LinearOrder V)
+  (h : P18.similar (P18.induce G o) (P18.induce G p)) : P18.eulerian G o = P18.eulerian G p
+P18.classes_card.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Nat.card (P18.Classes G) = P18.bound G
+P18.order_signature_onto.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  Function.Surjective (P18.signature ∘ P18.induce G)
+P18.similarity_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.signature ∘ P18.induce G)).ncard = P18.bound G
+P18.sum_pred_card.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [DecidablePred p] (z : ℤ) :
+  (∑ a, if p a then z else 0) = z * ↑(Nat.card { a // p a })
+P18.overSources.{u_1} {V : Type u_1} (G : SimpleGraph V) (W : Finset V) (f : P18.Weight V) : ℤ
+P18.source_sum.{u_1} {V : Type u_1} [DecidableEq V] (G : SimpleGraph V) (W : Finset V) (f : P18.Weight V)
+  [Fintype (P18.Orient (P18.onVerts G W))] : P18.overSources G W f = ∑ D, ∑ S ∈ (P18.sources W D).powerset, f S
+P18.alt.{u_1} {V : Type u_1} (S : Finset V) : ℤ
+P18.source_conv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) :
+  P18.conv (P18.indSign G) (P18.acCount G) W = P18.overSources G W P18.alt
+P18.source_mark.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) (x : V) :
+  P18.conv (P18.mark x (P18.indSign G)) (P18.acCount G) W = P18.overSources G W (P18.mark x P18.alt)
+P18.ed_empty.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) : P18.ed G ∅ = ∅
+P18.source_inverse.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  P18.conv (P18.indSign G) (P18.acCount G) = P18.eps
+P18.root_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) {x : V}
+  (hx : x ∈ W) :
+  P18.conv (P18.mark x (P18.indSign G)) (P18.acCount G) W = ↑(Nat.card (P18.RootOr (P18.onVerts G W) W x))
+P18.add_cycles.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V] [DecidableEq U]
+  (p : Equiv.Perm V) (q : Equiv.Perm U) : (p.sumCongr q).cycleType = p.cycleType + q.cycleType
+P18.add_factors.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V] [DecidableEq U]
+  (p : Equiv.Perm V) (q : Equiv.Perm U) :
+  (p.sumCongr q).cycleFactorsFinset.card = p.cycleFactorsFinset.card + q.cycleFactorsFinset.card
+P18.add_fixed.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] [DecidableEq V] [DecidableEq U]
+  (p : Equiv.Perm V) (q : Equiv.Perm U) : P18.fixed (p.sumCongr q) = P18.fixed p + P18.fixed q
+P18.leftOrder.{u_1, u_2} {V : Type u_1} {U : Type u_2} (o : LinearOrder (V ⊕ U)) : LinearOrder V
+P18.rightOrder.{u_1, u_2} {V : Type u_1} {U : Type u_2} (o : LinearOrder (V ⊕ U)) : LinearOrder U
+P18.add_exc.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] (o : LinearOrder (V ⊕ U))
+  (p : Equiv.Perm V) (q : Equiv.Perm U) :
+  P18.exc o (p.sumCongr q) = P18.exc (P18.leftOrder o) p + P18.exc (P18.rightOrder o) q
+P18.supported_sum.{u_1, u_2} {V : Type u_1} {U : Type u_2} (G : SimpleGraph V) (H : SimpleGraph U) (p : Equiv.Perm V)
+  (q : Equiv.Perm U) : P18.allowed (G ⊕g H) (p.sumCongr q) ↔ P18.allowed G p ∧ P18.allowed H q
+P18.joinSupported.{u_1, u_2} {V : Type u_1} {U : Type u_2} (G : SimpleGraph V) (H : SimpleGraph U)
+  (s : P18.Supported G × P18.Supported H) : P18.Supported (G ⊕g H)
+P18.split_supported.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] (G : SimpleGraph V)
+  (H : SimpleGraph U) (s : P18.Supported (G ⊕g H)) : ∃ p, P18.joinSupported G H p = s
+P18.supportedEquiv.{u_1, u_2} {V : Type u_1} {U : Type u_2} [Fintype V] [Fintype U] (G : SimpleGraph V)
+  (H : SimpleGraph U) : P18.Supported G × P18.Supported H ≃ P18.Supported (G ⊕g H)
+P18.words_mono.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k l : ℕ} (h : k ≤ l) :
+  P18.words G k ≤ P18.words G l
+P18.words_le.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) :
+  P18.words G k ≤ P18.visible G
+P18.stable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Prop
+P18.stable_by_bound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : P18.stable G (P18.N G - 1)
+P18.stable_value.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} (h : P18.stable G k) :
+  P18.values G k = P18.values G (k + 1)
+P18.stable_word.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} (h : P18.stable G k)
+  (l : List P18.Degree) (hl : ∀ b ∈ l, b ∈ P18.box (Fintype.card V)) :
+  (P18.evaluate G) (P18.wordRow G l) ∈ P18.values G k
+P18.stable_full.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} (h : P18.stable G k) :
+  P18.words G k = P18.visible G
+P18.stable_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} (h : P18.stable G k) :
+  (Set.range (P18.polyNat G)).ncard = Module.finrank ℚ ↥(P18.words G k)
+P18.recoverAt.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Prop
+P18.test_when_stable.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} (h : P18.stable G k) :
+  (Set.range (P18.polyNat G)).ncard = P18.N G ↔ P18.recoverAt G k
+P18.early_recovery.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ}
+  (h : P18.recoverAt G k) : (Set.range (P18.polyNat G)).ncard = P18.N G
+P18.SwapJ.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) (j : ℕ) : Type u_1
+P18.card_size.{u_2} {α : Type u_2} [Fintype α] (f : α → ℕ) (j : ℕ) : Nat.card { t // f t = j } = {t | f t = j}.card
+P18.count_swapJ.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (A : P18.Core G) (j : ℕ) :
+  Nat.card (P18.SwapJ A j) = P18.matchingCount G A j
+P18.connectedChoices.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (x : V) (S : Finset V) :
+  Finset (Finset (Sym2 V))
+P18.connectedSum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (x : V) (S : Finset V) : ℤ
+P18.Split.{u_2} (V : Type u_2) : Type u_2
+P18.splits.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) (x : V) :
+  Finset (P18.Split V)
+P18.glue.{u_1} {V : Type u_1} [DecidableEq V] (p : P18.Split V) : Finset (Sym2 V)
+P18.unglue.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) (x : V)
+  (A : Finset (Sym2 V)) : P18.Split V
+P18.mem_splits.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {p : P18.Split V} {W : Finset V}
+  {x : V} :
+  p ∈ P18.splits G W x ↔
+    p.fst ⊆ W ∧ (p.snd.1 ⊆ P18.ed G p.fst ∧ x ∈ p.fst ∧ P18.joins p.fst p.snd.1) ∧ p.snd.2 ⊆ P18.ed G (W \ p.fst)
+P18.unglue_glue.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {p : P18.Split V} {W : Finset V}
+  {x : V} (h : p ∈ P18.splits G W x) : P18.unglue G W x (P18.glue p) = p
+P18.sum_split.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {W : Finset V} {x : V} (hx : x ∈ W)
+  (f : Finset (Sym2 V) → ℤ) : ∑ p ∈ P18.splits G W x, f (P18.glue p) = ∑ A ∈ (P18.ed G W).powerset, f A
+P18.independent_sum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) :
+  P18.indSign G W = ∑ A ∈ (P18.ed G W).powerset, (-1) ^ (A.card + W.card)
+P18.split_exponent.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {W : Finset V} {x : V}
+  {p : P18.Split V} (h : p ∈ P18.splits G W x) :
+  (-1) ^ (p.snd.1.card + p.fst.card + 1) * (-1) ^ (p.snd.2.card + (W \ p.fst).card) =
+    -(-1) ^ ((P18.glue p).card + W.card)
+P18.connected_mark.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (x : V) :
+  P18.conv (P18.connectedSum G x) (P18.indSign G) = P18.mark x (P18.indSign G)
+P18.connected_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (W : Finset V) {x : V}
+  (hx : x ∈ W) : P18.connectedSum G x W = ↑(Nat.card (P18.RootOr (P18.onVerts G W) W x))
+P18.profile_count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {W : Finset V}
+  (hi : P18.inside G W) (hc : P18.connectedOn G W) {x : V} (hx : x ∈ W) :
+  (Set.range P18.profile).ncard = (P18.connectedSum G x W).toNat
+P18.tuttePoly.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  MvPolynomial Bool ℤ
+P18.at10 : Bool → ℤ
+P18.on_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  P18.ed (P18.graphB B) (P18.vertices ↑B) = ↑B
+P18.components_block.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (P18.parts (P18.vertices ↑B) ↑B).card = 1
+P18.tutte_term.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G)
+  {A : Finset (Sym2 V)} (ha : A ⊆ ↑B) :
+  have n := (P18.vertices ↑B).card;
+  have k := (P18.parts (P18.vertices ↑B) A).card;
+  0 ^ (k - 1) * (-1) ^ (A.card + k - n) = if P18.spans (↑B) A then (-1) ^ (A.card + n + 1) else 0
+P18.tutte_eval.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (MvPolynomial.eval P18.at10) (P18.tuttePoly B) =
+    ∑ A ∈ (↑B).powerset, if P18.spans (↑B) A then (-1) ^ (A.card + (P18.vertices ↑B).card + 1) else 0
+P18.tutte_signed.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (B : P18.Block G) :
+  (MvPolynomial.eval P18.at10) (P18.tuttePoly B) = ↑(Set.range P18.profile).ncard
+P18.tutteBound.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ℕ
+P18.bound_eq_tutte.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : P18.bound G = P18.tutteBound G
+P18.original_question.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+  (Set.range (P18.eulerian G)).ncard = P18.tutteBound G ↔ P18.fullRecovery G
+P18.wordRow.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : List P18.Degree → P18.Raw V
+P18.rawWords.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Submodule ℚ (P18.Raw V)
+P18.words.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Submodule ℚ (P18.Board G)
+P18.values.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : Submodule ℚ (P18.Orient G → ℚ)
+P18.raw_mono.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k l : ℕ} (h : k ≤ l) :
+  P18.rawWords G k ≤ P18.rawWords G l
+P18.values_mono.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k l : ℕ} (h : k ≤ l) :
+  P18.values G k ≤ P18.values G l
+P18.value_one.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) : 1 ∈ P18.values G k
+P18.raw_step.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} {b : P18.Degree}
+  (hb : b ∈ P18.box (Fintype.card V)) :
+  P18.rawWords G k ≤ Submodule.comap (P18.joinRow (P18.matchedRow G b)) (P18.rawWords G (k + 1))
+P18.value_step.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} {b : P18.Degree}
+  (hb : b ∈ P18.box (Fintype.card V)) {f : P18.Orient G → ℚ} (hf : f ∈ P18.values G k) :
+  (f * fun D => P18.packTable G D b) ∈ P18.values G (k + 1)
+P18.value_affine.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) {k : ℕ} {b : P18.Degree}
+  (hb : b ∈ P18.box (Fintype.card V)) {f : P18.Orient G → ℚ} (hf : f ∈ P18.values G k) (r s : ℚ) :
+  (fun D => s * (f D * P18.packTable G D b - r * f D)) ∈ P18.values G (k + 1)
+P18.value_image.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) :
+  Submodule.map (P18.interpret G) (P18.words G k) = P18.values G k
+P18.word_generated.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (l : List P18.Degree) :
+  (P18.evaluate G) (P18.wordRow G l) ∈ P18.generated (P18.packTable G)
+P18.value_le.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ) :
+  P18.values G k ≤ Subalgebra.toSubmodule (P18.generated (P18.packTable G))
+def P18.polyNat.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SimpleGraph V → LinearOrder V → MvPolynomial P18.Var ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G o => ∑ s, (MvPolynomial.monomial (P18.exponents (P18.originalDegree G o s))) 1
+def P18.originalDegree.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → LinearOrder V → P18.Supported G → P18.Degree :=
+fun {V} [Fintype V] [DecidableEq V] G o s => (P18.fixed ↑s + (↑s).cycleFactorsFinset.card, P18.fixed ↑s, P18.exc o ↑s)
+def P18.eulerian.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SimpleGraph V → LinearOrder V → MvPolynomial P18.Var ℚ :=
+fun {V} [Fintype V] [DecidableEq V] G o => ∑ s, (MvPolynomial.monomial (P18.exponents (P18.originalDegree G o s))) 1
+def P18.exponents : P18.Degree ≃ (P18.Var →₀ ℕ) :=
+(have this :=
+      {
+        toFun := fun b x =>
+          match x with
+          | P18.Var.x => b.1
+          | P18.Var.y => b.2.1
+          | P18.Var.t => b.2.2,
+        invFun := fun f => (f P18.Var.x, f P18.Var.y, f P18.Var.t), left_inv := P18.exponents._proof_1,
+        right_inv := P18.exponents._proof_2 };
+    this).trans
+  Finsupp.equivFunOnFinite.symm
+def P18.exc.{u_1} : {V : Type u_1} → [Fintype V] → LinearOrder V → Equiv.Perm V → ℕ :=
+fun {V} [Fintype V] o s => {v | v < s v}.card
+def P18.fixed.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Equiv.Perm V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] s => Fintype.card ↑(Function.fixedPoints ⇑s)
+def P18.allowed.{u_1} : {V : Type u_1} → SimpleGraph V → Equiv.Perm V → Prop :=
+fun {V} G s => ∀ (v : V), s v = v ∨ G.Adj v (s v)
+@[reducible] def P18.Supported.{u_1} : {V : Type u_1} → SimpleGraph V → Type (max 0 u_1) :=
+fun {V} G => { s // P18.allowed G s }
+def P18.N.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G => ∏ H ∈ P18.allBlocks G, P18.blockFactor H
+def P18.blockFactor.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → P18.SubgraphData V → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] H => (((MvPolynomial.eval P18.at10) (P18.tutteOn H)).toNat + 1) / 2
+def P18.tutteOn.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → P18.SubgraphData V → MvPolynomial Bool ℤ :=
+fun {V} [Fintype V] [DecidableEq V] H =>
+  ∑ A ∈ H.2.powerset,
+    have k := (P18.parts H.1 A).card;
+    (MvPolynomial.X false - 1) ^ (k - 1) * (MvPolynomial.X true - 1) ^ (A.card + k - H.1.card)
+def P18.parts.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Finset V → Finset (Sym2 V) → Finset (Finset V) :=
+fun {V} [Fintype V] [DecidableEq V] W A => Finset.image (fun x => P18.comp x A) W
+def P18.allBlocks.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset (P18.SubgraphData V) :=
+fun {V} [Fintype V] [DecidableEq V] G => {H | P18.maximalBlock G H.1 H.2}
+def P18.maximalBlock.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset V → Finset (Sym2 V) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G W A =>
+  P18.inseparable G W A ∧
+    ∀ (W' : Finset V) (A' : Finset (Sym2 V)), P18.inseparable G W' A' → W ⊆ W' → A ⊆ A' → W' = W ∧ A' = A
+def P18.inseparable.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset V → Finset (Sym2 V) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G W A =>
+  W.Nonempty ∧ A ⊆ P18.ed G W ∧ P18.joins W A ∧ ∀ w ∈ W, P18.joins (W.erase w) A
+def P18.joins.{u_1} : {V : Type u_1} → Finset V → Finset (Sym2 V) → Prop :=
+fun {V} W A => ∀ S ⊆ W, S.Nonempty → S ≠ W → ∃ u ∈ S, ∃ v ∈ W, v ∉ S ∧ s(u, v) ∈ A
+@[reducible] def P18.Block.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Type (max 0 u_1) :=
+fun {V} [Fintype V] [DecidableEq V] G => ↥(P18.blocks G)
+def P18.coCycle.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Sym2 V → Sym2 V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G e e' => ∃ c, c.IsCycle ∧ P18.allowed G c ∧ e ∈ P18.used c ∧ e' ∈ P18.used c
+def P18.block.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Sym2 V → Finset (Sym2 V) :=
+fun {V} [Fintype V] [DecidableEq V] G e => Finset.filter (Relation.EqvGen (P18.coCycle G) e) (P18.edgesOf G)
+def P18.blocks.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Finset (Finset (Sym2 V)) :=
+fun {V} [Fintype V] [DecidableEq V] G => Finset.image (P18.block G) (P18.edgesOf G)
+def P18.graphB.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {G : SimpleGraph V} → P18.Block G → SimpleGraph V :=
+fun {V} [Fintype V] [DecidableEq V] {G} B => SimpleGraph.fromEdgeSet ↑↑B
+def P18.genuine.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (G : SimpleGraph V) → P18.Block G → Equiv.Perm V → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G B c => c.IsCycle ∧ P18.allowed (P18.graphB B) c ∧ 3 ≤ c.support.card
+def P18.sameLong.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → {G : SimpleGraph V} → P18.Orient G → P18.Orient G → Prop :=
+fun {V} [Fintype V] [DecidableEq V] {G} D E =>
+  ∀ (B : P18.Block G),
+    (∀ (c : Equiv.Perm V), P18.genuine G B c → P18.circulation (↑D) c = P18.circulation (↑E) c) ∨
+      ∀ (c : Equiv.Perm V), P18.genuine G B c → P18.circulation (↑D) c = -P18.circulation (↑E) c
+def P18.profile.{u_1} : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → {G : SimpleGraph V} → P18.Orient G → Equiv.Perm V → ℤ :=
+fun {V} [Fintype V] [DecidableEq V] {G} D c => if c.IsCycle ∧ P18.allowed G c then P18.circulation (↑D) c else 0
+def P18.signature.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {G : SimpleGraph V} → P18.Orient G → P18.Classes G :=
+fun {V} [Fintype V] [DecidableEq V] {G} D B => ⟨P18.orbit (P18.restriction D B), ⋯⟩
+def P18.supportedEquiv.{u_1, u_2} : {V : Type u_1} →
+  {U : Type u_2} →
+    [Fintype V] →
+      [Fintype U] →
+        (G : SimpleGraph V) → (H : SimpleGraph U) → P18.Supported G × P18.Supported H ≃ P18.Supported (G ⊕g H) :=
+fun {V} {U} [Fintype V] [Fintype U] G H => Equiv.ofBijective (P18.joinSupported G H) ⋯
+@[reducible] def P18.EdgeMatching.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → {G : SimpleGraph V} → P18.Core G → Type (max 0 u_1) :=
+fun {V} [Fintype V] [DecidableEq V] {G} A =>
+  { M // M ⊆ P18.edgesOf G ∧ (↑M).PairwiseDisjoint Sym2.toFinset ∧ ∀ c ∈ ↑↑A, ∀ e ∈ M, Disjoint c.support e.toFinset }
+@[reducible] def P18.Residual.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (G : SimpleGraph V) → P18.Core G → Type (max 0 u_1) :=
+fun {V} [Fintype V] [DecidableEq V] G A => { T // (∀ c ∈ ↑T, ¬P18.isLong c) ∧ ∀ a ∈ ↑↑A, ∀ b ∈ ↑T, a.Disjoint b }
+def P18.matchingCount.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (G : SimpleGraph V) → P18.Core G → ℕ → ℕ :=
+fun {V} [Fintype V] [DecidableEq V] G A j => {T | (↑↑T).card = j}.card
+def P18.rowExcess : ℕ → P18.Degree → ℕ :=
+fun n b => n - b.2.1 - 2 * (b.1 - b.2.1)
+def P18.weightRow.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (G : SimpleGraph V) → P18.Core G → ℕ → P18.Degree → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] G A j b => ↑(P18.matchingCount G A j) • P18.longRow G A j b
+def P18.longRow.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] → [inst_1 : DecidableEq V] → (G : SimpleGraph V) → P18.Core G → ℕ → P18.Degree → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] G A j b =>
+  have f := Fintype.card V - (P18.moved G ↑A + 2 * j);
+  if f + ((↑↑A).card + j) = b.1 ∧ f = b.2.1 ∧ j ≤ b.2.2 then P18.mask (P18.requests G ↑A) (b.2.2 - j) else 0
+def P18.matchedRow.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → P18.Degree → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] G b => ∑ A, ∑ j ∈ Finset.range (Fintype.card V + 1), P18.weightRow G A j b
+def P18.joinRow.{u_1} : {V : Type u_1} → [DecidableEq V] → P18.Raw V → P18.Raw V →ₗ[ℚ] P18.Raw V :=
+fun {V} [DecidableEq V] y => Finsupp.linearCombination ℚ fun S => (P18.joinAt S) y
+def P18.relations.{u_1} : {V : Type u_1} → SimpleGraph V → [DecidableEq V] → Submodule ℚ (P18.Raw V) :=
+fun {V} G [DecidableEq V] => Submodule.span ℚ {w | P18.LocalRow G w}
+inductive P18.LocalRow.{u_1} : {V : Type u_1} → SimpleGraph V → [DecidableEq V] → P18.Raw V → Prop
+number of parameters: 3
+constructors:
+P18.LocalRow.forbidden : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V] (S : P18.Demand V),
+  ¬P18.admissible G S → P18.LocalRow G (P18.mono S)
+P18.LocalRow.split : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V] (S : P18.Demand V) (u v : V),
+  G.Adj u v → P18.LocalRow G (P18.mono S - (P18.mono (insert (u, v) S) + P18.mono (insert (v, u) S)))
+def P18.admissible.{u_1} : {V : Type u_1} → SimpleGraph V → P18.Demand V → Prop :=
+fun {V} G S => (WellFounded fun u v => (u, v) ∈ S) ∧ ∀ e ∈ S, G.Adj e.1 e.2
+def P18.productRow.{u_1} : {V : Type u_1} →
+  [inst : Fintype V] →
+    [inst_1 : DecidableEq V] → {G : SimpleGraph V} → P18.Block G → Equiv.Perm V → Equiv.Perm V → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] {G} B c d => (P18.joinRow (P18.blockRow B d)) (P18.blockRow B c)
+def P18.signedRow.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Equiv.Perm V → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] c => 2 • ∑ v ∈ c.support, P18.mono {(v, c v)} - ↑c.support.card • P18.mono ∅
+def P18.words.{u_1} : {V : Type u_1} →
+  [Fintype V] → [inst : DecidableEq V] → (G : SimpleGraph V) → ℕ → Submodule ℚ (P18.Board G) :=
+fun {V} [Fintype V] [DecidableEq V] G k => Submodule.map (P18.relations G).mkQ (P18.rawWords G k)
+def P18.rawWords.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ → Submodule ℚ (P18.Raw V) :=
+fun {V} [Fintype V] [DecidableEq V] G k =>
+  Submodule.span ℚ {r | ∃ l, l.length ≤ k ∧ (∀ b ∈ l, b ∈ P18.box (Fintype.card V)) ∧ P18.wordRow G l = r}
+def P18.wordRow.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → List P18.Degree → P18.Raw V :=
+fun {V} [Fintype V] [DecidableEq V] G x => List.brecOn x (P18.wordRow._f G)
+def P18.box : ℕ → Finset P18.Degree :=
+fun n => Finset.range (n + 1) ×ˢ Finset.range (n + 1) ×ˢ Finset.range (n + 1)
+def P18.stable.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G k => P18.words G k = P18.words G (k + 1)
+def P18.recoverAt.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → ℕ → Prop :=
+fun {V} [Fintype V] [DecidableEq V] G k =>
+  ∀ (B : P18.Block G) (c d : Equiv.Perm V),
+    P18.genuine G B c → P18.genuine G B d → (P18.relations G).mkQ (P18.productRow B c d) ∈ P18.words G k
+'P18.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.classification_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.classification_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.graphB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.toBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_ident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unique_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edges_graphB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.vertices_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edge_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.in_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.in_block_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.whole_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.spread_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.spread_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connected_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.coCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutte10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_packingRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.used_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.used_same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeless_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.empty_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeless_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.profile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.long_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.box_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.partial_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.peak_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.words_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.fullRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.full_recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bounded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cycle_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bridge_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.orient_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bridge_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bridge_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bridge_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sameLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.common_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinAt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinRow_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eval_joinAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eval_joinRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.localRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eval_mem_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.generated_has_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.image_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.local_rank_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.count_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.parts_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connected_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.one_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edge_consumed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.covers_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.nullity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joins_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.comp_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.take_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Weight' depends on axioms: [propext, Quot.sound]
+'P18.conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.conv_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.diff_union_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.diff_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.conv_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.marked_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.reverseCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rev_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rev_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rev_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rev_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.revResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rev_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.earlierAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.earlier_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.zero_wrong_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.non_single_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.non_single_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.correction_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Demand' depends on axioms: [propext, Quot.sound]
+'P18.Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.admissible_of_respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.evaluate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.respects_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.respects_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.LocalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.local_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.relations_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.slot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.slot_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.respects_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.interpret_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recompose_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recompose_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.raw_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.interpret_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ker_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.exponents_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.disconnected_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.isolated_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.requests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.requests_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.arcs_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.arcs_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.requests_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.demandFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.demanded_exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mask_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.oneRow_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.incidenceRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.row_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.onVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.on_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.on_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.on_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.restrictD' does not depend on any axioms
+'P18.orient_ext' depends on axioms: [propext, Quot.sound]
+'P18.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.src_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.src_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.src_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.singleton_src' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.src_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.putRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.put_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.put_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.put_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.putSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.WithSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sourceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.acCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.indSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.withSources_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.acCount_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.isLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.subpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.longPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchingPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.parts_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinParts_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recover_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recover_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.residual_heq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.joinParts_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.partsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rises_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.short_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matching_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matching_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.combine_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.combine_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.moved_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.groupedDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.grouped_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.count_by_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchedTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.packing_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.long_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.moved_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.excess_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.shorter_if_another' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.leading_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rowExcess' does not depend on any axioms
+'P18.excess_of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.original_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.table_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cell' does not depend on any axioms
+'P18.cell_layer' depends on axioms: [propext, Quot.sound]
+'P18.match_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cell_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.oneColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sum_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.linearPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.lead_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.row_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cell_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.first_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.full_balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.SubgraphData' depends on axioms: [propext, Quot.sound]
+'P18.allBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.allBlocks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutteOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.blockFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.singleton_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.singleton_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.empty_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.nonemptyBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutte_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bound_eq_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.all_similarity_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.all_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.question_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rises_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pack_degree_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.table_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.longRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.long_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.weightRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matched_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matched_equals_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.weight_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.split_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgeSwap_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.swap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.EdgeMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.swapsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edgesOfSwaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matching_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.MatchJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.matchJEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.residual_matching_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.inseparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.maximalBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.path_in_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.incident_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.inc_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_insep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.maximal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.polyNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.map_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.natural_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.question84_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.count_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.empty_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.independent_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sameSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.constant_after_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.spread_after_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.touch_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.packTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.table_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.same_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.packingRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.count_by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Orient' does not depend on any axioms
+'P18.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.induce_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.allowed' depends on axioms: [Quot.sound]
+'P18.Supported' depends on axioms: [Quot.sound]
+'P18.Pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.factor_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.allowed_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.factors_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.assemble_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cycleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.packRises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.exc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.support_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.disjoint_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.moved_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sum_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.exc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Degree' does not depend on any axioms
+'P18.originalDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.packDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.degree_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.suffix_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.simple_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.path_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cycle_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.wf_of_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.no_cycle_of_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Var' does not depend on any axioms
+'P18.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.readCoeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.readCoeffs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eulerian_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.polynomial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eulerian_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.question84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pairwise_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.signedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.blockRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.productRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.signed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.product_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.similar_iff_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recoversProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.question84_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.const_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.separating_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.factor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.peak_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pull_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pull_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pull_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.finrank_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unsigned' depends on axioms: [propext, Quot.sound]
+'P18.unsigned_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unsigned_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unsigned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.image_unsigned_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.backwards_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.block_orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connectedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.edge_of_orient' does not depend on any axioms
+'P18.reverse_absent' does not depend on any axioms
+'P18.path_reverse' does not depend on any axioms
+'P18.closed_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rooted_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rooted_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cutRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cut_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cut_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pushCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cut_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.cut_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.seen_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.seen_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.seen_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rooted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.RootOr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rootEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.realize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.classValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.class_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.class_value_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.table_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_class_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.attains_iff_order_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.allowed_inverse' depends on axioms: [Quot.sound]
+'P18.rises_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.circulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turn_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turnEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turn_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.support_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rise_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turnPack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.pack_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sameAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.turn_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.table_of_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.patch_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.restrict_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.restrict_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.signature_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.signature_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.abs_of_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.similar_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.similar_eulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.classes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.order_signature_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.similarity_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sum_pred_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.overSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.source_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.alt' depends on axioms: [propext, Quot.sound]
+'P18.source_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.source_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.ed_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.source_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.add_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.add_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.add_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.leftOrder' depends on axioms: [propext]
+'P18.rightOrder' depends on axioms: [propext]
+'P18.add_exc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.supported_sum' depends on axioms: [propext, Quot.sound]
+'P18.joinSupported' depends on axioms: [propext, Quot.sound]
+'P18.split_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.supportedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.words_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.words_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable_by_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.stable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.recoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.test_when_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.early_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.SwapJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.card_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.count_swapJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connectedChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connectedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.Split' depends on axioms: [propext, Quot.sound]
+'P18.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unglue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.mem_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.unglue_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.independent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.split_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connected_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.connected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tuttePoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.at10' does not depend on any axioms
+'P18.on_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.components_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutte_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutte_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutte_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.tutteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.bound_eq_tutte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.original_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.wordRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.rawWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.raw_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.values_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.raw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.word_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P18.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]

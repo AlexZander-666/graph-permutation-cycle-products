@@ -1,0 +1,2712 @@
+{
+  "P18.classification": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.number": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.classification_stable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.classification_layers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.graphB": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_self": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.toBlock": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_edges": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_nonempty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_ident": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unique_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_adj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edges_graphB": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.vertex_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.vertices_nonempty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_inside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edge_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.in_one_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.in_block_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.whole_cycle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.both": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.spread_cycle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.spread_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_connected": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connected_block_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_profile_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.coCycle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgesOf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.blocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.vertices": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.spans": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutte10": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_packingRank": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edge_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.used_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.used_same_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeless_polynomial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.empty_polynomial": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeless_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.genuine": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.profile_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.long_products": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.box_separator": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.partial_peak": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.peak_bounded": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.words_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.fullRecovery": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.full_recovery_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bounded_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cycle_vertices": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bridge_small": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.orient_nonempty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bridge_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bridge_tutte": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bridge_factor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sameLong": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.common_sign": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinAt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinAt_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinRow_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eval_joinAt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eval_joinRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Build": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.built": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.visible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.localRank": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eval_mem_generated": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.generated_has_preimage": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.image_visible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.local_rank_correct": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.count_local": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.characterization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.parts_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connected_reach": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.one_part": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.remaining": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edge_consumed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.covers": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.covers_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.nullity_nonneg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joins": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joins_closed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_self": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_minimal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_constant": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_joins": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.comp_recover": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed_disjoint": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.take_left": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Weight": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.conv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eps": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mark": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.conv_eps": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.diff_union_right": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.diff_decomp": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.conv_assoc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.alternating": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.marked_alternating": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.reverseCore": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rev_involutive": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rev_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rev_moved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rev_excess": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.revResidual": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rev_matching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.earlierAgree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.earlier_rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.contribution": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.zero_wrong_layer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.non_single_short": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.non_single_agree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.correction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.correction_agree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Demand": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.Raw": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.respects": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.admissible": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.admissible_of_respects": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.evaluate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.evaluate_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_invalid": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.respects_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_mul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.respects_insert": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.LocalRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.relations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.local_vanishes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.relations_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Board": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.slot_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.slot_split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.respects_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.completion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.interpret": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.interpret_slot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recompose": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recompose_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recompose_test": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.raw_ext": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.interpret_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ker_evaluate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.exponents_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.disconnected_product": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.isolated_vertices": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.arcs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.requests": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_arcs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.requests_edges": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.arcs_disjoint": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.positive": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.arcs_rise": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.requests_rise": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.demandFor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.demanded_exactly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mask": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mask_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.oneRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.oneRow_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.incidenceRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.row_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.onVerts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.on_inside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.on_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.on_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.restrictD": [],
+  "P18.orient_ext": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.sources": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.src_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.src_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.src_nonempty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.singleton_src": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.src_indep": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.putRel": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.put_avoids": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.put_wf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.put_direction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.putSources": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.WithSources": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sourceEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.acCount": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.indSign": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.withSources_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.acCount_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.isLong": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Core": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Residual": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.subpack": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.longPart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchingPart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.parts_disjoint": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.combine": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinParts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinParts_surjective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recover_long": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recover_matching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.residual_heq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.joinParts_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.partsEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rises_swap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.short_rise": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matching_moved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matching_rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.combine_moved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.combine_rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.moved_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.groupedDegree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.grouped_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchingCount": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.count_by_matching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchedTable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.packing_expansion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.excess": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.long_len": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.moved_excess": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.excess_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.shorter_if_another": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.leading_singleton": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rowExcess": [],
+  "P18.excess_of_row": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.original_expansion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.lead": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.table_split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cell": [],
+  "P18.cell_layer": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.match_fits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cell_single": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.oneColumn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sum_column": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.linearPart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.lead_linear": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.row_balance": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cell_balance": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.first_balance": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.full_balance_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.SubgraphData": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.allBlocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.allBlocks_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutteOn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.blockFactor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.N": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.singleton_of_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.singleton_tutte": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.empty_factor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.nonemptyBlocks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutte_product": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bound_eq_N": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.all_similarity_classes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.all_upper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.exact_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.question_8_4": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.box": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rises_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pack_degree_box": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.table_outside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.longRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.long_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.weightRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchedRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matched_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matched_equals_incidence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.weight_layer": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.split_length": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap_pair": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap_support": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap_used": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap_inj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgeSwap_properties": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.swap_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.EdgeMatching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.swapsOf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edgesOfSwaps": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchingEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matching_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.MatchJ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.matchJEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.residual_matching_number": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.inseparable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.maximalBlock": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.path_in_set": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.incident_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed_endpoints": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.inc_sub": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_insep": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_maximal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.maximal_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.polyNat": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.map_poly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.natural_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.question84_natural": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.count_natural": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.empty_natural": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.independent_test": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sameSide": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.touches": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.constant_after_delete": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.spread_after_delete": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.touch_connected": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_no_cut": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.packTable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.table_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.same_range": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.packingRank": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.count_by_rank": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Orient": [],
+  "P18.induce": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.induce_surjective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.allowed": [
+    "Quot.sound"
+  ],
+  "P18.Supported": [
+    "Quot.sound"
+  ],
+  "P18.Pack": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.allowed_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.factor_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.allowed_of_factors": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.decompose": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.assemble": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.factors_assemble": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.assemble_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cycleEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.moved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.packRises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.fixed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.exc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.support_union": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.disjoint_supports": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.moved_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.fixed_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sum_rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.exc_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Degree": [],
+  "P18.originalDegree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.packDegree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.degree_preserved": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.suffix_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.simple_path": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.path_follows": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cycle_through": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.wf_of_no_cycle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.no_cycle_of_wf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Var": [],
+  "P18.exponents": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.readCoeffs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.readCoeffs_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eulerian": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eulerian_coeff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.polynomial_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eulerian_rank": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.question84": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pairwise_sign": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.signedRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.blockRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.productRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_arc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.signed_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.product_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.similar_iff_products": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.visible_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recoversProducts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_products": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.question84_products": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.generated": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.coord_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.const_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.eval_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.separating_factor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.factor_family": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.peak_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pull_mem": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pull": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pull_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pull_surjective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.finrank_generated": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unsigned": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.unsigned_neg": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unsigned_fiber": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unsigned_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.image_unsigned_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.backwards": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.backwards_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.orbit_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.block_orbit_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.inside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connectedOn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rooted": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.edge_of_orient": [],
+  "P18.reverse_absent": [],
+  "P18.path_reverse": [],
+  "P18.closed_cycle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rooted_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rooted_unique": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cutRel": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cut_direction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cut_wf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pushCut": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cut_potential": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.cut_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.seen": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_seen": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.seen_closed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.seen_inside": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.seen_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rooted_exists": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.RootOr": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rootEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.realize": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.realize_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.classValue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.class_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.class_value_surjective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.table_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.upper_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_class_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_separates": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_matching": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.attains_iff_order_similar": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.allowed_inverse": [
+    "Quot.sound"
+  ],
+  "P18.rises_complement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.circulation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.orbit": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.orbit_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turn_inv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turnEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turn_cases": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.support_turn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rise_turn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turnPack": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.pack_inv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sameAbs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.turn_degree": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.table_of_abs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Family": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch_edge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch_at": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch_wf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch_direction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patched": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.restriction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.patch_restrict": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.restrict_rises": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.restrict_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Classes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.signature": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.similar": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.signature_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.signature_onto": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.abs_of_similar": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.similar_table": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.similar_eulerian": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.classes_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.order_signature_onto": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.similarity_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sum_pred_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.overSources": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.source_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.alt": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.source_conv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.source_mark": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.ed_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.source_inverse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.root_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.add_cycles": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.add_factors": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.add_fixed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.leftOrder": [
+    "propext"
+  ],
+  "P18.rightOrder": [
+    "propext"
+  ],
+  "P18.add_exc": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.supported_sum": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.joinSupported": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.split_supported": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.supportedEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.words_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.words_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable_by_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable_value": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable_word": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.stable_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.recoverAt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.test_when_stable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.early_recovery": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.SwapJ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.card_size": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.count_swapJ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connectedChoices": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connectedSum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.Split": [
+    "propext",
+    "Quot.sound"
+  ],
+  "P18.splits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.glue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unglue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.mem_splits": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.unglue_glue": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.sum_split": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.independent_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.split_exponent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connected_mark": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.connected_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.profile_count": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tuttePoly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.at10": [],
+  "P18.on_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.components_block": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutte_term": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutte_eval": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutte_signed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.tutteBound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.bound_eq_tutte": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.original_question": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.wordRow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.rawWords": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.words": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.values": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.raw_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.values_mono": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.raw_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_affine": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_image": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.word_generated": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P18.value_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
