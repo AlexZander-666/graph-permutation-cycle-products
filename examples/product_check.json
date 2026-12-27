@@ -1,0 +1,387 @@
+{
+  "leaf": {
+    "cycles": [
+      "arbs",
+      "ardcs",
+      "brdcs"
+    ],
+    "signed_variables": 8,
+    "incidence_rows": 26,
+    "quotient_dimension": 204,
+    "rank": 5,
+    "recovered": 6,
+    "missing": [],
+    "identities": {
+      "arbs*arbs": [
+        [
+          "4",
+          [
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ]
+      ],
+      "arbs*ardcs": [
+        [
+          "-8",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          "2",
+          [
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "4",
+          [
+            [
+              3,
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      "arbs*brdcs": [
+        [
+          "-8",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          "-2",
+          [
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "4",
+          [
+            [
+              3,
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      "ardcs*ardcs": [
+        [
+          "1",
+          []
+        ],
+        [
+          "-8",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          "8",
+          [
+            [
+              3,
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      "ardcs*brdcs": [
+        [
+          "1",
+          []
+        ],
+        [
+          "-2",
+          [
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "4",
+          [
+            [
+              3,
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      "brdcs*brdcs": [
+        [
+          "1",
+          []
+        ],
+        [
+          "8",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "bare": {
+    "cycles": [
+      "arbs",
+      "ardcs",
+      "brdcs"
+    ],
+    "signed_variables": 7,
+    "incidence_rows": 20,
+    "quotient_dimension": 102,
+    "rank": 4,
+    "recovered": 2,
+    "missing": [
+      [
+        "arbs",
+        "ardcs"
+      ],
+      [
+        "arbs",
+        "brdcs"
+      ],
+      [
+        "ardcs",
+        "ardcs"
+      ],
+      [
+        "brdcs",
+        "brdcs"
+      ]
+    ],
+    "identities": {
+      "arbs*arbs": [
+        [
+          "4",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "ardcs*brdcs": [
+        [
+          "1",
+          []
+        ],
+        [
+          "-2",
+          [
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        [
+          "4",
+          [
+            [
+              2,
+              1,
+              1
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "C4": {
+    "cycles": [
+      "abcd"
+    ],
+    "signed_variables": 4,
+    "incidence_rows": 8,
+    "quotient_dimension": 14,
+    "rank": 2,
+    "recovered": 1,
+    "missing": [],
+    "identities": {
+      "abcd*abcd": [
+        [
+          "4",
+          [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "K4": {
+    "cycles": [
+      "abc",
+      "abcd",
+      "abd",
+      "abdc",
+      "acbd",
+      "acd",
+      "bcd"
+    ],
+    "signed_variables": 6,
+    "incidence_rows": 12,
+    "quotient_dimension": 24,
+    "rank": 1,
+    "recovered": 7,
+    "missing": [
+      [
+        "abc",
+        "abcd"
+      ],
+      [
+        "abc",
+        "abd"
+      ],
+      [
+        "abc",
+        "abdc"
+      ],
+      [
+        "abc",
+        "acbd"
+      ],
+      [
+        "abc",
+        "acd"
+      ],
+      [
+        "abc",
+        "bcd"
+      ],
+      [
+        "abcd",
+        "abcd"
+      ],
+      [
+        "abcd",
+        "abd"
+      ],
+      [
+        "abcd",
+        "acd"
+      ],
+      [
+        "abcd",
+        "bcd"
+      ],
+      [
+        "abd",
+        "abdc"
+      ],
+      [
+        "abd",
+        "acbd"
+      ],
+      [
+        "abd",
+        "acd"
+      ],
+      [
+        "abd",
+        "bcd"
+      ],
+      [
+        "abdc",
+        "abdc"
+      ],
+      [
+        "abdc",
+        "acd"
+      ],
+      [
+        "abdc",
+        "bcd"
+      ],
+      [
+        "acbd",
+        "acbd"
+      ],
+      [
+        "acbd",
+        "acd"
+      ],
+      [
+        "acbd",
+        "bcd"
+      ],
+      [
+        "acd",
+        "bcd"
+      ]
+    ],
+    "identities": {
+      "abc*abc": [
+        [
+          "1",
+          []
+        ]
+      ],
+      "abcd*abdc": [],
+      "abcd*acbd": [],
+      "abd*abd": [
+        [
+          "1",
+          []
+        ]
+      ],
+      "abdc*acbd": [],
+      "acd*acd": [
+        [
+          "1",
+          []
+        ]
+      ],
+      "bcd*bcd": [
+        [
+          "1",
+          []
+        ]
+      ]
+    }
+  }
+}

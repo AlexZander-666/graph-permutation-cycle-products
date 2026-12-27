@@ -1,0 +1,331 @@
+[
+  {
+    "graph": "leaf",
+    "vertices": "srabcdh",
+    "edges": [
+      "ah",
+      "ar",
+      "as",
+      "br",
+      "bs",
+      "cd",
+      "cs",
+      "dr"
+    ],
+    "simple_cycles": [
+      "arbs",
+      "ardcs",
+      "brdcs"
+    ],
+    "disjoint_families": 4,
+    "supported": 42,
+    "orders": 5040,
+    "checked_full_polynomials": 5040,
+    "profiles": {
+      "(0, 1, 1)": 3192,
+      "(0, 3, 3)": 168,
+      "(2, 1, 1)": 1176,
+      "(2, 1, 3)": 252,
+      "(2, 3, 1)": 252
+    },
+    "polynomials": 5,
+    "at_t1": 1,
+    "double_transposition_control": [
+      [
+        "h",
+        "d",
+        "c",
+        "b",
+        "a",
+        "r",
+        "s"
+      ],
+      [
+        2,
+        0,
+        3,
+        1,
+        2,
+        -1
+      ]
+    ],
+    "probes": [
+      "sarb",
+      "sardc",
+      "sbrdc"
+    ],
+    "matching_columns": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "unequal_j": [
+      1
+    ],
+    "differing_columns": 1,
+    "profile_swaps": 1,
+    "unordered_swaps": 63504,
+    "ordered_swaps": 127008,
+    "intersection_profiles": 1,
+    "intersection_unordered": 63504,
+    "swaps": [
+      {
+        "p": [
+          2,
+          1,
+          3
+        ],
+        "q": [
+          2,
+          3,
+          1
+        ],
+        "order_p": "acdhrbs",
+        "order_q": "ahrbdcs",
+        "order_pairs": 63504,
+        "coefficient_diff": [
+          [
+            2,
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            3,
+            0,
+            1,
+            -1
+          ],
+          [
+            2,
+            0,
+            4,
+            0,
+            1,
+            -1
+          ],
+          [
+            2,
+            0,
+            5,
+            1,
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "decompositions_at_7_2": [
+      [
+        [
+          "brdcs"
+        ],
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "graph": "bare",
+    "vertices": "srabcd",
+    "edges": [
+      "ar",
+      "as",
+      "br",
+      "bs",
+      "cd",
+      "cs",
+      "dr"
+    ],
+    "simple_cycles": [
+      "arbs",
+      "ardcs",
+      "brdcs"
+    ],
+    "disjoint_families": 4,
+    "supported": 29,
+    "orders": 720,
+    "checked_full_polynomials": 720,
+    "profiles": {
+      "(0, 1, 1)": 456,
+      "(0, 3, 3)": 24,
+      "(2, 1, 1)": 168,
+      "(2, 1, 3)": 36,
+      "(2, 3, 1)": 36
+    },
+    "polynomials": 4,
+    "at_t1": 1,
+    "double_transposition_control": [
+      [
+        "d",
+        "c",
+        "b",
+        "a",
+        "r",
+        "s"
+      ],
+      [
+        2,
+        0,
+        3,
+        2,
+        4,
+        -2
+      ]
+    ],
+    "probes": [
+      "sarb",
+      "sardc",
+      "sbrdc"
+    ],
+    "matching_columns": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "unequal_j": [],
+    "differing_columns": 0,
+    "profile_swaps": 1,
+    "unordered_swaps": 1296,
+    "ordered_swaps": 2592,
+    "intersection_profiles": 0,
+    "intersection_unordered": 0,
+    "swaps": [
+      {
+        "p": [
+          2,
+          1,
+          3
+        ],
+        "q": [
+          2,
+          3,
+          1
+        ],
+        "order_p": "acdrbs",
+        "order_q": "arbdcs",
+        "order_pairs": 1296,
+        "coefficient_diff": []
+      }
+    ],
+    "decompositions_at_7_2": []
+  },
+  {
+    "graph": "C4",
+    "vertices": "abcd",
+    "edges": [
+      "ab",
+      "ad",
+      "bc",
+      "cd"
+    ],
+    "simple_cycles": [
+      "abcd"
+    ],
+    "disjoint_families": 2,
+    "supported": 9,
+    "orders": 24,
+    "checked_full_polynomials": 24,
+    "profiles": {
+      "(0,)": 16,
+      "(2,)": 8
+    },
+    "polynomials": 2,
+    "at_t1": 1,
+    "double_transposition_control": [
+      [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
+      [
+        2,
+        0,
+        2,
+        2,
+        8,
+        -6
+      ]
+    ],
+    "terms": {
+      "(2,)": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "(0,)": [
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "graph": "K4",
+    "vertices": "abcd",
+    "edges": [
+      "ab",
+      "ac",
+      "ad",
+      "bc",
+      "bd",
+      "cd"
+    ],
+    "simple_cycles": [
+      "abc",
+      "abd",
+      "acd",
+      "bcd",
+      "abcd",
+      "abdc",
+      "acbd"
+    ],
+    "disjoint_families": 8,
+    "supported": 24,
+    "orders": 24,
+    "checked_full_polynomials": 24,
+    "profiles": {
+      "(1, 1, 1, 1, 0, 0, 2)": 8,
+      "(1, 1, 1, 1, 0, 2, 0)": 8,
+      "(1, 1, 1, 1, 2, 0, 0)": 8
+    },
+    "polynomials": 1,
+    "at_t1": 1,
+    "double_transposition_control": [
+      [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
+      [
+        2,
+        0,
+        2,
+        3,
+        12,
+        -9
+      ]
+    ],
+    "N": 3
+  }
+]
